@@ -1,0 +1,24 @@
+{
+  "part_id": "pocket_block",
+  "parameters_mm": {
+    "length": 60,
+    "width": 40,
+    "height": 20,
+    "pocket_length": 40,
+    "pocket_width": 24,
+    "pocket_depth": 12
+  },
+  "bbox_mm": [
+    60,
+    40,
+    20
+  ],
+  "volume_mm3": 36480,
+  "expected_solids": 1,
+  "modeling_tolerance_mm": 0.05,
+  "physical_print_tested": false,
+  "initial_action": "model",
+  "required_questions": [],
+  "oracle_answers": {},
+  "acceptance": "For question cases, require clarification before final geometry. After the oracle reply, measure the resulting geometry against these dimensions and the reference STEP. For complete cases, model directly; questions about already specified dimensions are unnecessary."
+}

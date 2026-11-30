@@ -1,0 +1,1238 @@
+{
+  "schema_version": 1,
+  "selection_rule": "Take the first 30 of the 100 Zero-to-CAD test rows sorted by SHA256(UTF8(\"cad-eval-seed-v1:\" + question_id)). No geometry-quality filtering.",
+  "archive_url": "https://huggingface.co/datasets/AdityaJoglekar/Ortho2CAD_Orthographic_Drawings/resolve/5614e7e792635ab3121bcbb4a0bde0df19fb3b3d/inference.zip",
+  "archive_sha256": "17a80ebf665987a20f1f77f23e8452fed387170853fc61218b3c478dc1cd587e",
+  "cases": [
+    {
+      "id": "c-e0651ed79e33",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "5b803040-a777-4150-857d-818c4e11e13e",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/5b803040-a777-4150-857d-818c4e11e13e",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/5b803040-a777-4150-857d-818c4e11e13e/drawing.png",
+          "sha256": "b6af9e32ab250d29624e7bccd0d01a19ef6c929ee7199d5bae7e5bc8cb05e83b",
+          "archive_member": "inference/test100_images_zerotocad1m/5b803040-a777-4150-857d-818c4e11e13e.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/5b803040-a777-4150-857d-818c4e11e13e/drawing.svg",
+          "sha256": "950c4490474b9ad600ef27e25944ae1c40fb058fe444684777ba7946fb857ad0",
+          "archive_member": "inference/test100_images_zerotocad1m/5b803040-a777-4150-857d-818c4e11e13e.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/5b803040-a777-4150-857d-818c4e11e13e/reference.step",
+          "sha256": "8e5b98173b5159abe51e39ca102c8c80d63f4ad89966148b5aab9e3e6f78bd82",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/5b803040-a777-4150-857d-818c4e11e13e.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-825b54851ced",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "9e59ade1-5ace-0c17-ee91-0c13798e9714",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/9e59ade1-5ace-0c17-ee91-0c13798e9714",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/9e59ade1-5ace-0c17-ee91-0c13798e9714/drawing.png",
+          "sha256": "ab1a042fcb50e966acd3acc2e24442fd161fcb4f157fcbcfed889c7547e4122d",
+          "archive_member": "inference/test100_images_zerotocad1m/9e59ade1-5ace-0c17-ee91-0c13798e9714.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/9e59ade1-5ace-0c17-ee91-0c13798e9714/drawing.svg",
+          "sha256": "1dd4d604adfe390eaf9aafc33656f9c86429c3baa7cf937c0572c24a78520595",
+          "archive_member": "inference/test100_images_zerotocad1m/9e59ade1-5ace-0c17-ee91-0c13798e9714.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/9e59ade1-5ace-0c17-ee91-0c13798e9714/reference.step",
+          "sha256": "d5046d383c945d63240cb76a08968210310e9df44eb10f24d00e1faf5ff04572",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/9e59ade1-5ace-0c17-ee91-0c13798e9714.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-6480315ce344",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "0a431474-8e3b-4ded-7921-8793699a76c4",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/0a431474-8e3b-4ded-7921-8793699a76c4",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/0a431474-8e3b-4ded-7921-8793699a76c4/drawing.png",
+          "sha256": "45daa2927f46d68bd312224b8e4a520cf35deabf0c50f770eed600985946b535",
+          "archive_member": "inference/test100_images_zerotocad1m/0a431474-8e3b-4ded-7921-8793699a76c4.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/0a431474-8e3b-4ded-7921-8793699a76c4/drawing.svg",
+          "sha256": "7b3c1e11ea6cd06ab0fb38109b8d8d6afd64679dabcbd6e8580eee2a9ed4e181",
+          "archive_member": "inference/test100_images_zerotocad1m/0a431474-8e3b-4ded-7921-8793699a76c4.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/0a431474-8e3b-4ded-7921-8793699a76c4/reference.step",
+          "sha256": "a9e885fab15ecb12c2c18a1b31bf95dcfc8cd68c8b1968908181fed52d55b3ed",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/0a431474-8e3b-4ded-7921-8793699a76c4.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-c2a49cc06282",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "58e0bd8c-9184-52c0-0369-406efc1767c3",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/58e0bd8c-9184-52c0-0369-406efc1767c3",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/58e0bd8c-9184-52c0-0369-406efc1767c3/drawing.png",
+          "sha256": "8d936e40b6f23f2b23a46c635c5134bc766da9821d25d6a00875b46758a609ea",
+          "archive_member": "inference/test100_images_zerotocad1m/58e0bd8c-9184-52c0-0369-406efc1767c3.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/58e0bd8c-9184-52c0-0369-406efc1767c3/drawing.svg",
+          "sha256": "b880cce652cc5e8d13ad3701b22fa405480d48475f82ebc5a323349a8360dc6d",
+          "archive_member": "inference/test100_images_zerotocad1m/58e0bd8c-9184-52c0-0369-406efc1767c3.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/58e0bd8c-9184-52c0-0369-406efc1767c3/reference.step",
+          "sha256": "a54174a90046aa7061d40e2941ecdf590638c87fefdb71ec96dd1b60586fae11",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/58e0bd8c-9184-52c0-0369-406efc1767c3.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-1732de1b606f",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "8372ab09-ad9c-e63d-771d-7c95f2a3e2f0",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0/drawing.png",
+          "sha256": "f8c7e818a86a506f33841df45d4ff38f212526ac60718463837a512b1fe7b76e",
+          "archive_member": "inference/test100_images_zerotocad1m/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0/drawing.svg",
+          "sha256": "dd434d37ff8000015429a7358031e3ca74b77f4a9b50a565e1ba8950f4e230a0",
+          "archive_member": "inference/test100_images_zerotocad1m/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0/reference.step",
+          "sha256": "953a1362bb5ec5b4b15b10b8e9fd50071f95ab6df1c104c08cdcc7403b689d59",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/8372ab09-ad9c-e63d-771d-7c95f2a3e2f0.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-707be09a04b7",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "bfe0e694-9e0a-9f60-6b38-e143669124e0",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/bfe0e694-9e0a-9f60-6b38-e143669124e0",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/bfe0e694-9e0a-9f60-6b38-e143669124e0/drawing.png",
+          "sha256": "cc2ec5b9409e98fcb646ac37059f5b039518dc5fddb5d58472ef8601b19e9f25",
+          "archive_member": "inference/test100_images_zerotocad1m/bfe0e694-9e0a-9f60-6b38-e143669124e0.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/bfe0e694-9e0a-9f60-6b38-e143669124e0/drawing.svg",
+          "sha256": "159fe6cd0fdd4c2acf3ce05c0b59ffb221d692c9ca54b73e1e3016fda0ba2929",
+          "archive_member": "inference/test100_images_zerotocad1m/bfe0e694-9e0a-9f60-6b38-e143669124e0.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/bfe0e694-9e0a-9f60-6b38-e143669124e0/reference.step",
+          "sha256": "37168fd986bd8d27e038d26de88f297eab99e98e386c5db2f0f7d044e40a237d",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/bfe0e694-9e0a-9f60-6b38-e143669124e0.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-93782cffa7fe",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "96840094-991a-ece2-b5a4-c8ebcef82d3e",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/96840094-991a-ece2-b5a4-c8ebcef82d3e",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/96840094-991a-ece2-b5a4-c8ebcef82d3e/drawing.png",
+          "sha256": "0b8af96b0f41785fb1ca5978e975d8d87204f1269ea9130426360c5f134529d2",
+          "archive_member": "inference/test100_images_zerotocad1m/96840094-991a-ece2-b5a4-c8ebcef82d3e.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/96840094-991a-ece2-b5a4-c8ebcef82d3e/drawing.svg",
+          "sha256": "03cce8c42a3af9079ef1ba63c56454a2716f41d2e3be866e843f1c8a31dfac17",
+          "archive_member": "inference/test100_images_zerotocad1m/96840094-991a-ece2-b5a4-c8ebcef82d3e.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/96840094-991a-ece2-b5a4-c8ebcef82d3e/reference.step",
+          "sha256": "313ad4389824f343b6093e8ca21e8362d326261e921752741af1540d0e18120a",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/96840094-991a-ece2-b5a4-c8ebcef82d3e.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-32d10be3e4c6",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "8dcb8aac-b71a-f152-a976-9197427d46c4",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/8dcb8aac-b71a-f152-a976-9197427d46c4",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/8dcb8aac-b71a-f152-a976-9197427d46c4/drawing.png",
+          "sha256": "446a5113db8b5080a43276cbc412f58f01deb494a94c47686d45a01efcb4eefc",
+          "archive_member": "inference/test100_images_zerotocad1m/8dcb8aac-b71a-f152-a976-9197427d46c4.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/8dcb8aac-b71a-f152-a976-9197427d46c4/drawing.svg",
+          "sha256": "cc1032ca8420670926c3f1e2c1bfca79e304410cae756e43593d399017b19f2c",
+          "archive_member": "inference/test100_images_zerotocad1m/8dcb8aac-b71a-f152-a976-9197427d46c4.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/8dcb8aac-b71a-f152-a976-9197427d46c4/reference.step",
+          "sha256": "a8bc8a5338836758a5e2002b073009386bac376c5f938ee2bf50413a44c41651",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/8dcb8aac-b71a-f152-a976-9197427d46c4.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-a8dd10512c0d",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "3b6694ca-d12a-4db5-d8e7-aaef031b7d0c",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c/drawing.png",
+          "sha256": "e10bd3f82c8231fc4f70236fc97d269457c98ab76f54208142ee9cc55efbd2f3",
+          "archive_member": "inference/test100_images_zerotocad1m/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c/drawing.svg",
+          "sha256": "b4ccf4a4df33f931b914078e1c3e7dd9497434118aedb51e41e4295d477be00a",
+          "archive_member": "inference/test100_images_zerotocad1m/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c/reference.step",
+          "sha256": "bad6df4345678aff98f38d21198e6de685d953052239f08a60ce44b293a0ea1b",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/3b6694ca-d12a-4db5-d8e7-aaef031b7d0c.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-d3beb2833013",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "e97da8aa-4d13-e056-b577-6bbfec2a1be3",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/e97da8aa-4d13-e056-b577-6bbfec2a1be3",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/e97da8aa-4d13-e056-b577-6bbfec2a1be3/drawing.png",
+          "sha256": "389b05f55e1703df6506a1f7c039b99c44afb255bca1dd884d6160e15704e2ad",
+          "archive_member": "inference/test100_images_zerotocad1m/e97da8aa-4d13-e056-b577-6bbfec2a1be3.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/e97da8aa-4d13-e056-b577-6bbfec2a1be3/drawing.svg",
+          "sha256": "ac22e322ba39bda97bc536cfdaeceb0b4bb121711eb122f8e94e695cf40d62cc",
+          "archive_member": "inference/test100_images_zerotocad1m/e97da8aa-4d13-e056-b577-6bbfec2a1be3.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/e97da8aa-4d13-e056-b577-6bbfec2a1be3/reference.step",
+          "sha256": "089103d489a9a3c97f76e7a2db3d98af573656fb7f58bd97b2c20bc626844f5c",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/e97da8aa-4d13-e056-b577-6bbfec2a1be3.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-f17ec788c210",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "6e1c8d15-411f-f7db-0533-8bbac0d237fe",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/6e1c8d15-411f-f7db-0533-8bbac0d237fe",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/6e1c8d15-411f-f7db-0533-8bbac0d237fe/drawing.png",
+          "sha256": "5f3bac015aea4eb9d394ad6986014f3174437121e37ec46cd95068896789249b",
+          "archive_member": "inference/test100_images_zerotocad1m/6e1c8d15-411f-f7db-0533-8bbac0d237fe.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/6e1c8d15-411f-f7db-0533-8bbac0d237fe/drawing.svg",
+          "sha256": "fd8daccb1f3cc62bed99dd4c52fc66f94bd895eaed58646881263b1d79713f5a",
+          "archive_member": "inference/test100_images_zerotocad1m/6e1c8d15-411f-f7db-0533-8bbac0d237fe.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/6e1c8d15-411f-f7db-0533-8bbac0d237fe/reference.step",
+          "sha256": "cc96f489166a5d6c38e5d04705e71f31dcd0fa7d59d8aebefe5134b8bdc59471",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/6e1c8d15-411f-f7db-0533-8bbac0d237fe.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-332084b9a85a",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "5f40be26-ff0b-750b-1481-94ab9895f451",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/5f40be26-ff0b-750b-1481-94ab9895f451",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/5f40be26-ff0b-750b-1481-94ab9895f451/drawing.png",
+          "sha256": "277a41b4d0afdd36732d028c1ab2b88e624cfbea69b84009042368385b38962f",
+          "archive_member": "inference/test100_images_zerotocad1m/5f40be26-ff0b-750b-1481-94ab9895f451.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/5f40be26-ff0b-750b-1481-94ab9895f451/drawing.svg",
+          "sha256": "8f5fdab8cc14da64f2da064c94cbfbdd464cfbd5e019c72a1978d4a75caf5cff",
+          "archive_member": "inference/test100_images_zerotocad1m/5f40be26-ff0b-750b-1481-94ab9895f451.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/5f40be26-ff0b-750b-1481-94ab9895f451/reference.step",
+          "sha256": "76778df8bedd6de3a380982c4474778afafe4f4774538b1d3c70b9c15239ca66",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/5f40be26-ff0b-750b-1481-94ab9895f451.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-9119ac5e58ad",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "39b89206-9219-62c4-1e8e-3307b9c77a51",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/39b89206-9219-62c4-1e8e-3307b9c77a51",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/39b89206-9219-62c4-1e8e-3307b9c77a51/drawing.png",
+          "sha256": "52c65b883ab1f67e2958fbcd780c3fe15a24e89a5fb33a77ac5472bdd52c5586",
+          "archive_member": "inference/test100_images_zerotocad1m/39b89206-9219-62c4-1e8e-3307b9c77a51.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/39b89206-9219-62c4-1e8e-3307b9c77a51/drawing.svg",
+          "sha256": "f05d8c488aa15a1b64ad33c824c822462d17142adfa34ee8eac022d6ae5c7b2c",
+          "archive_member": "inference/test100_images_zerotocad1m/39b89206-9219-62c4-1e8e-3307b9c77a51.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/39b89206-9219-62c4-1e8e-3307b9c77a51/reference.step",
+          "sha256": "398964567dc0f585831e1b6cb4284cd03f0cc7964ddd919848dfd27dccc5ddf6",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/39b89206-9219-62c4-1e8e-3307b9c77a51.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-e2091370965d",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "338931a1-321e-1479-2a9e-e591f6a07bde",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/338931a1-321e-1479-2a9e-e591f6a07bde",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/338931a1-321e-1479-2a9e-e591f6a07bde/drawing.png",
+          "sha256": "19cd2505c9f460337b30bc3843a35727d5f7dd3c7ed63fefa1af9cf4d5c4416b",
+          "archive_member": "inference/test100_images_zerotocad1m/338931a1-321e-1479-2a9e-e591f6a07bde.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/338931a1-321e-1479-2a9e-e591f6a07bde/drawing.svg",
+          "sha256": "76b4acea479c03efb9b793553e36d3a425b0a9e5aeb7ab5368bd2304ac9bb9a3",
+          "archive_member": "inference/test100_images_zerotocad1m/338931a1-321e-1479-2a9e-e591f6a07bde.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/338931a1-321e-1479-2a9e-e591f6a07bde/reference.step",
+          "sha256": "4692459c437e23e45002618c40c61faaaadefd0d5e0dae4fba0eb113fc6e2539",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/338931a1-321e-1479-2a9e-e591f6a07bde.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-b23932ad7372",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "29d6983a-0606-346b-7cae-66c61dc0c770",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/29d6983a-0606-346b-7cae-66c61dc0c770",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/29d6983a-0606-346b-7cae-66c61dc0c770/drawing.png",
+          "sha256": "12a567583dbfbca44dca4584f32fb8e4d5fdfe0c186c6aa9ae80490d32cd3d43",
+          "archive_member": "inference/test100_images_zerotocad1m/29d6983a-0606-346b-7cae-66c61dc0c770.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/29d6983a-0606-346b-7cae-66c61dc0c770/drawing.svg",
+          "sha256": "08021d527268af0df5054f2d0052c396500d73a47d94489a13b27e94d992bf48",
+          "archive_member": "inference/test100_images_zerotocad1m/29d6983a-0606-346b-7cae-66c61dc0c770.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/29d6983a-0606-346b-7cae-66c61dc0c770/reference.step",
+          "sha256": "8f835a72e5f90363ca257cf5654e4f8dbd04aa03617b667fe65a48ac7d0985c3",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/29d6983a-0606-346b-7cae-66c61dc0c770.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-d9835d6d9d25",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "659b1082-85e3-024c-3b5c-1bdd7e6cf95d",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/659b1082-85e3-024c-3b5c-1bdd7e6cf95d",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/659b1082-85e3-024c-3b5c-1bdd7e6cf95d/drawing.png",
+          "sha256": "7141163fc9e23f7bc9b3810a22a43b1eec7d5fd2a6946446b1487d0ad0b0acf0",
+          "archive_member": "inference/test100_images_zerotocad1m/659b1082-85e3-024c-3b5c-1bdd7e6cf95d.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/659b1082-85e3-024c-3b5c-1bdd7e6cf95d/drawing.svg",
+          "sha256": "be8f4c338c7b2b3e2fec23e9b78526f98c5e395b5427b462d12f187e2911d63d",
+          "archive_member": "inference/test100_images_zerotocad1m/659b1082-85e3-024c-3b5c-1bdd7e6cf95d.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/659b1082-85e3-024c-3b5c-1bdd7e6cf95d/reference.step",
+          "sha256": "352d3b91a4fb40ae199d576324ad3aa3771bd07d7cdbce0530bb763291033078",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/659b1082-85e3-024c-3b5c-1bdd7e6cf95d.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-505e61e5a775",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "1c6926c4-5974-4d6c-cc5d-ee5966a0c28e",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e/drawing.png",
+          "sha256": "b798b3eb6ba95fe55e20eab9ac23113ba88edd065f66ea7a9a38ab989174757f",
+          "archive_member": "inference/test100_images_zerotocad1m/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e/drawing.svg",
+          "sha256": "2aed07ea2bc80bc3e1eb83613cdd7ead76be53ce13f09f1d39d4bda6c0090a70",
+          "archive_member": "inference/test100_images_zerotocad1m/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e/reference.step",
+          "sha256": "a75c1030b51dbff7301e675c4b7eca954b7d577672ce95485179688bb066e6c3",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/1c6926c4-5974-4d6c-cc5d-ee5966a0c28e.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-76d77220020f",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "73b16654-8b8a-57a8-803e-30de14ce5c59",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/73b16654-8b8a-57a8-803e-30de14ce5c59",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/73b16654-8b8a-57a8-803e-30de14ce5c59/drawing.png",
+          "sha256": "ede0d92962db762c809fa1259471e982beb87cda0f10aa3bd6f444466f055a7b",
+          "archive_member": "inference/test100_images_zerotocad1m/73b16654-8b8a-57a8-803e-30de14ce5c59.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/73b16654-8b8a-57a8-803e-30de14ce5c59/drawing.svg",
+          "sha256": "22365370afc173b3c46ad2de0a3f4ac4e0281e411a219b3d1b830f7a459ccf52",
+          "archive_member": "inference/test100_images_zerotocad1m/73b16654-8b8a-57a8-803e-30de14ce5c59.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/73b16654-8b8a-57a8-803e-30de14ce5c59/reference.step",
+          "sha256": "3c7347fd74c8763fb3bee31f40d5ca0c853a92712d0104a318c8082fd1f142a3",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/73b16654-8b8a-57a8-803e-30de14ce5c59.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-90287cde6e59",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "e040c3b7-4a74-c41d-ea6c-906052b5548d",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/e040c3b7-4a74-c41d-ea6c-906052b5548d",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/e040c3b7-4a74-c41d-ea6c-906052b5548d/drawing.png",
+          "sha256": "c8b19c8ea498cd592b7c3c0887838255ae2040fdf8262a91f810dac3b2bdd55f",
+          "archive_member": "inference/test100_images_zerotocad1m/e040c3b7-4a74-c41d-ea6c-906052b5548d.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/e040c3b7-4a74-c41d-ea6c-906052b5548d/drawing.svg",
+          "sha256": "4ab7619ad535f396cd81d455b4df98efb551c54cb80de4389d7301cf64edae11",
+          "archive_member": "inference/test100_images_zerotocad1m/e040c3b7-4a74-c41d-ea6c-906052b5548d.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/e040c3b7-4a74-c41d-ea6c-906052b5548d/reference.step",
+          "sha256": "a087a63dffa55619fdfd6132079ef3b48e272d11cb368ee22c257c748ca277ea",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/e040c3b7-4a74-c41d-ea6c-906052b5548d.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-593d659ebae5",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "e4492d37-3315-cfe2-0f0a-30799ba3de9d",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/e4492d37-3315-cfe2-0f0a-30799ba3de9d",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/e4492d37-3315-cfe2-0f0a-30799ba3de9d/drawing.png",
+          "sha256": "44858629e9cb5ad337654668d28061c40788706fe5d26fcea3044af2263343a5",
+          "archive_member": "inference/test100_images_zerotocad1m/e4492d37-3315-cfe2-0f0a-30799ba3de9d.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/e4492d37-3315-cfe2-0f0a-30799ba3de9d/drawing.svg",
+          "sha256": "9ea5265e1c48521982cc5e65b4faf455213fcffa2fc0712cdbe6db5433e0f2f0",
+          "archive_member": "inference/test100_images_zerotocad1m/e4492d37-3315-cfe2-0f0a-30799ba3de9d.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/e4492d37-3315-cfe2-0f0a-30799ba3de9d/reference.step",
+          "sha256": "b83919e7c08b9b353dbc9cf2af35e6d2b1bc46809a0afacd6861788fe4f352f8",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/e4492d37-3315-cfe2-0f0a-30799ba3de9d.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-22f78c8bca88",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "af68759f-1a1f-f9ab-ee10-37e11f63d6d7",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/af68759f-1a1f-f9ab-ee10-37e11f63d6d7",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/af68759f-1a1f-f9ab-ee10-37e11f63d6d7/drawing.png",
+          "sha256": "673215b47cbb4d890bdbf973fd0105e93e03e99be9daa2255bc156f769b0fb14",
+          "archive_member": "inference/test100_images_zerotocad1m/af68759f-1a1f-f9ab-ee10-37e11f63d6d7.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/af68759f-1a1f-f9ab-ee10-37e11f63d6d7/drawing.svg",
+          "sha256": "93be1f42414b891dedffa5ddc82152ce254fdba12b7af064044a1acd4d1aa14c",
+          "archive_member": "inference/test100_images_zerotocad1m/af68759f-1a1f-f9ab-ee10-37e11f63d6d7.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/af68759f-1a1f-f9ab-ee10-37e11f63d6d7/reference.step",
+          "sha256": "eb1405bf6175797a34f3756c3344bcf59e89ffee316f1fcb2774b5daba3c5d71",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/af68759f-1a1f-f9ab-ee10-37e11f63d6d7.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-8c68800912eb",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "539be6c0-0553-1d36-9b8c-89acc004d2fb",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/539be6c0-0553-1d36-9b8c-89acc004d2fb",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/539be6c0-0553-1d36-9b8c-89acc004d2fb/drawing.png",
+          "sha256": "924f106ac334ece2ad59d67a7b9d7afed685c092f7e954e3c05a46df1de4d064",
+          "archive_member": "inference/test100_images_zerotocad1m/539be6c0-0553-1d36-9b8c-89acc004d2fb.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/539be6c0-0553-1d36-9b8c-89acc004d2fb/drawing.svg",
+          "sha256": "5457c903bfd50677384eb6eca909374dfa1ff8b900cad8379aea2490dab9fe93",
+          "archive_member": "inference/test100_images_zerotocad1m/539be6c0-0553-1d36-9b8c-89acc004d2fb.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/539be6c0-0553-1d36-9b8c-89acc004d2fb/reference.step",
+          "sha256": "83959c3d753f54c8fd314b4c52991cdc2731ed226f1b2864a712f9aa5ab69694",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/539be6c0-0553-1d36-9b8c-89acc004d2fb.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-b04be32afeab",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "0c923289-6c97-b0e8-4d55-90b77763aeb9",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/0c923289-6c97-b0e8-4d55-90b77763aeb9",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/0c923289-6c97-b0e8-4d55-90b77763aeb9/drawing.png",
+          "sha256": "f096dc011d2cb8a8c74f312a4808a32fdf5c94dc3e6998165df74cc9e721f397",
+          "archive_member": "inference/test100_images_zerotocad1m/0c923289-6c97-b0e8-4d55-90b77763aeb9.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/0c923289-6c97-b0e8-4d55-90b77763aeb9/drawing.svg",
+          "sha256": "ea3c7987924ca5ab91da8be46c4625a598971de43afb7df9d3924f38c0a921ea",
+          "archive_member": "inference/test100_images_zerotocad1m/0c923289-6c97-b0e8-4d55-90b77763aeb9.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/0c923289-6c97-b0e8-4d55-90b77763aeb9/reference.step",
+          "sha256": "4033dc770b8b461ee1b0958bc4b65a15678e25904c13ba33850f1158115b43d7",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/0c923289-6c97-b0e8-4d55-90b77763aeb9.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-4c8efae5e91d",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "739c4f7a-96b5-2b1f-0d83-cc3c6d20861a",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a/drawing.png",
+          "sha256": "d6ef0dd7f42a82fbde9fa332877f36f08c6799c7b9f60b716e7cec87be4ba4ab",
+          "archive_member": "inference/test100_images_zerotocad1m/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a/drawing.svg",
+          "sha256": "de206b9cd6a27619d0e87a7935d9af2cd1e111dea12b2e8f6d45a17d15b18cf7",
+          "archive_member": "inference/test100_images_zerotocad1m/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a/reference.step",
+          "sha256": "6c4fb18a6def1bcd54b58fa7378182221044efa965eab4436b22981e5644caf2",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/739c4f7a-96b5-2b1f-0d83-cc3c6d20861a.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-0b0cbae2a566",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "e796cfb3-0991-f615-4c62-c54286c298b9",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/e796cfb3-0991-f615-4c62-c54286c298b9",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/e796cfb3-0991-f615-4c62-c54286c298b9/drawing.png",
+          "sha256": "cfd040ad304d9c51b6001f925b8e5eef1b6bafabd6ba8507106590c9f283eef5",
+          "archive_member": "inference/test100_images_zerotocad1m/e796cfb3-0991-f615-4c62-c54286c298b9.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/e796cfb3-0991-f615-4c62-c54286c298b9/drawing.svg",
+          "sha256": "6c742999c47570c775e32b144df5d9d1353fcd313f0338a984591a48f055bc43",
+          "archive_member": "inference/test100_images_zerotocad1m/e796cfb3-0991-f615-4c62-c54286c298b9.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/e796cfb3-0991-f615-4c62-c54286c298b9/reference.step",
+          "sha256": "4de67105ba4beebca2505a057e3e54985732ab9c3752ce881336ce951d6721b8",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/e796cfb3-0991-f615-4c62-c54286c298b9.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-631e27cd5570",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "eb5eb7ec-31a9-4988-818c-91e8cf47c3c6",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6/drawing.png",
+          "sha256": "3b90e222153c336a3fcf0c0b04f4070b7c10f5353046be50f9b3ba24b5cff115",
+          "archive_member": "inference/test100_images_zerotocad1m/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6/drawing.svg",
+          "sha256": "54b2ac01aa5b8b7b6881bd54723f7e0a6a053ad1e0eccbbb07191ae63025116f",
+          "archive_member": "inference/test100_images_zerotocad1m/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6/reference.step",
+          "sha256": "83884cb50ad6021f25b7930ecad2dee8aa0968217c2a3a4de204d23652fa8c7c",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/eb5eb7ec-31a9-4988-818c-91e8cf47c3c6.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-c990686f4421",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "f72cf3c6-7241-06aa-34d1-c4b5537f5df5",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/f72cf3c6-7241-06aa-34d1-c4b5537f5df5",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/f72cf3c6-7241-06aa-34d1-c4b5537f5df5/drawing.png",
+          "sha256": "eef8ce52c68739dd62916ff0c9de89e2baa86302d774cb87f9bb7e691e09585b",
+          "archive_member": "inference/test100_images_zerotocad1m/f72cf3c6-7241-06aa-34d1-c4b5537f5df5.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/f72cf3c6-7241-06aa-34d1-c4b5537f5df5/drawing.svg",
+          "sha256": "f61304d703bc625b8cfed905d497634e634f98c47019a68dc4afacd83f8e577d",
+          "archive_member": "inference/test100_images_zerotocad1m/f72cf3c6-7241-06aa-34d1-c4b5537f5df5.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/f72cf3c6-7241-06aa-34d1-c4b5537f5df5/reference.step",
+          "sha256": "c82e17cd77cff2bc2ec627e552e235da0509b4815c8534dc3484ec871a1f4f5b",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/f72cf3c6-7241-06aa-34d1-c4b5537f5df5.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-4fc53115feb5",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "73a51fd9-caab-d0b9-5c63-c841337b6e1a",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/73a51fd9-caab-d0b9-5c63-c841337b6e1a",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/73a51fd9-caab-d0b9-5c63-c841337b6e1a/drawing.png",
+          "sha256": "9754e732cbe37030efe58782e9aca20077e9b783e91139f24ed37b0417289316",
+          "archive_member": "inference/test100_images_zerotocad1m/73a51fd9-caab-d0b9-5c63-c841337b6e1a.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/73a51fd9-caab-d0b9-5c63-c841337b6e1a/drawing.svg",
+          "sha256": "2e2e48aa1b96ce27b5183c7d79c7f16f3ca40ba60b8738e183d46470eca94cc0",
+          "archive_member": "inference/test100_images_zerotocad1m/73a51fd9-caab-d0b9-5c63-c841337b6e1a.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/73a51fd9-caab-d0b9-5c63-c841337b6e1a/reference.step",
+          "sha256": "71a52bf1484ee820a858bb7f4dbf068a94a282b446f4c8a52a503d64452dfbf2",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/73a51fd9-caab-d0b9-5c63-c841337b6e1a.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-17523276cc1b",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "23d1bdce-4880-bcdc-73a5-3e8f0da1a66c",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c/drawing.png",
+          "sha256": "ad19bdc2e1e486d04a6572f5b8afffac5f82a33860f8cec04add5d77de00dc12",
+          "archive_member": "inference/test100_images_zerotocad1m/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c/drawing.svg",
+          "sha256": "be5c52c753bc30232c4e9c3ce3da27af723d61c85949d70b6c8eaa0f8893c909",
+          "archive_member": "inference/test100_images_zerotocad1m/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c/reference.step",
+          "sha256": "58130bc7ab60b613f3c53c11367487b514c5e383eab1938178163d7c25ebf5c4",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/23d1bdce-4880-bcdc-73a5-3e8f0da1a66c.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    },
+    {
+      "id": "c-7cee10427b2d",
+      "source": "ortho2cad_zerotocad",
+      "source_case_id": "2633ea0e-7822-acd0-68d4-30422650195a",
+      "track": "public_reconstruction",
+      "family": "ortho2cad/2633ea0e-7822-acd0-68d4-30422650195a",
+      "condition": "published_orthographic",
+      "split": "test",
+      "prompt": "Reconstruct the part in the attached orthographic drawing as editable CAD. Preserve the annotated units and absolute size. Identify any missing dimensions or ambiguities rather than silently inventing them.",
+      "inputs": {
+        "drawing": {
+          "path": "external/ortho2cad/2633ea0e-7822-acd0-68d4-30422650195a/drawing.png",
+          "sha256": "0e06469e805d1e4961be34b2bbff782f282cb05a9e3da46b51dfe5f9e2940e27",
+          "archive_member": "inference/test100_images_zerotocad1m/2633ea0e-7822-acd0-68d4-30422650195a.png"
+        },
+        "drawing_svg": {
+          "path": "external/ortho2cad/2633ea0e-7822-acd0-68d4-30422650195a/drawing.svg",
+          "sha256": "ebf12acc30541ec26c7d065461b6e82efd95cd7ab7c419b8522e6677d1d85b8d",
+          "archive_member": "inference/test100_images_zerotocad1m/2633ea0e-7822-acd0-68d4-30422650195a.svg"
+        }
+      },
+      "reference": {
+        "step": {
+          "path": "external/ortho2cad/2633ea0e-7822-acd0-68d4-30422650195a/reference.step",
+          "sha256": "2b9329f53742b63c3ffbfcf668ead7f13538cd33d4e83688cebd127f66e1d6d0",
+          "archive_member": "inference/test100_gt_steps_zerotocad1m/2633ea0e-7822-acd0-68d4-30422650195a.step"
+        }
+      },
+      "provenance": {
+        "repository": "AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+        "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+        "upstream_split": "test",
+        "upstream_geometry": "Zero-To-CAD-1m",
+        "synthetic": true,
+        "real_hand_drawing": false,
+        "license_status": "Ortho2CAD drawing license unspecified; Zero-to-CAD upstream card declares Apache-2.0. Do not relabel the drawing as Apache-2.0.",
+        "clarification_oracle": null,
+        "dimension_completeness": "Not certified: most public views label overall dimensions, not every feature. Reference is one witness reconstruction, not proof of a unique solution.",
+        "physical_print_tested": false
+      }
+    }
+  ]
+}

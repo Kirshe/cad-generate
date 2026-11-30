@@ -1,0 +1,90 @@
+{
+  "checked_on": "2026-11-28",
+  "sources": [
+    {
+      "id": "ortho2cad",
+      "title": "Ortho2CAD Orthographic Drawings",
+      "url": "https://huggingface.co/datasets/AdityaJoglekar/Ortho2CAD_Orthographic_Drawings",
+      "code_url": "https://github.com/AdityaJoglekar/Ortho2CAD",
+      "revision": "5614e7e792635ab3121bcbb4a0bde0df19fb3b3d",
+      "access": "ungated; verified download",
+      "contents": "inference.zip contains PNG/SVG drawings and STEP reference solids for 100 test examples each from DeepCAD, Fusion 360 reconstruction, and Zero-to-CAD; Fusion 360 also has manually dimensioned variants.",
+      "license": "No dataset license field or LICENSE file at this revision. Source geometry terms differ by upstream dataset.",
+      "selection": "30 Zero-to-CAD pairs; no Fusion 360 or DeepCAD assets extracted",
+      "fit": "Closest available drawing-to-CAD reconstruction benchmark. Most drawings give overall dimensions; do not assume all features are fully constrained. No interactive answer oracle."
+    },
+    {
+      "id": "zero_to_cad",
+      "title": "Zero-to-CAD 1M",
+      "url": "https://huggingface.co/datasets/ADSKAILab/Zero-To-CAD-1m",
+      "revision": "09dbd1805a5e73a2757f380b93042b8089cd4f3f",
+      "access": "ungated metadata verified",
+      "contents": "Synthetic CadQuery construction data with official train, validation and test splits.",
+      "license": "Apache-2.0 according to the dataset card",
+      "selection": "Used only indirectly as the geometry source of the selected Ortho2CAD test pairs",
+      "fit": "Useful for additional synthetic CAD/drawing generation; upstream license does not automatically license Ortho2CAD's derivative drawings."
+    },
+    {
+      "id": "muse",
+      "title": "MUSE",
+      "url": "https://huggingface.co/datasets/dongxiaoyu/MUSE",
+      "revision": "f8a1dc45d1ea73df4161e8a1caf1d503c5358c30",
+      "access": "ungated; metadata and license downloaded",
+      "contents": "106 design cases with descriptions, drawing PNGs, reference render PNGs and rubric Markdown. The published files do not include reference STEP solids.",
+      "license": "CC-BY-4.0; license file verified",
+      "selection": "Candidate only; not included in seed-v1",
+      "fit": "Useful for rubric-based functional design evaluation. Its official task is text-to-CAD, so giving the ground-truth drawing as input creates a separate adapted task. Many cases are furniture or multi-part objects."
+    },
+    {
+      "id": "mechatlas",
+      "title": "MechAtlas",
+      "url": "https://huggingface.co/datasets/XUXU666/MechAtlas",
+      "access": "manual access review; requires affiliation and research purpose",
+      "contents": "Dataset card describes 49,662 matched PDF/PNG/STEP/CadQuery samples.",
+      "license": "Dataset card declares CC-BY-4.0; access conditions require review before downloading",
+      "selection": "Candidate only; no access request submitted",
+      "fit": "Promising engineering-drawing coverage once access is obtained; files and quality were not verified."
+    },
+    {
+      "id": "drawing2cad",
+      "title": "Drawing2CAD / CAD-VGDrawing",
+      "url": "https://github.com/lllssc/Drawing2CAD",
+      "access": "README links a Google Drive download",
+      "contents": "Four-view SVG drawings, vector primitives and CAD sequences derived from DeepCAD.",
+      "license": "Code repository has an MIT license; this does not establish a blanket license for upstream model data",
+      "selection": "Candidate only; not downloaded",
+      "fit": "Good for vector-to-CAD experiments; engineering annotation and interactive clarification coverage are not established."
+    },
+    {
+      "id": "fusion360_gallery",
+      "title": "Fusion 360 Gallery Reconstruction Dataset",
+      "url": "https://github.com/AutodeskAILab/Fusion360GalleryDataset",
+      "license_url": "https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md",
+      "access": "public",
+      "contents": "8,625 human-designed sketch/extrude construction sequences, with geometry representations.",
+      "license": "Non-commercial research; redistribution restrictions in the dataset license",
+      "selection": "Excluded from seed-v1",
+      "fit": "Useful research source; not a default dataset for commercial product evaluation."
+    },
+    {
+      "id": "abc",
+      "title": "ABC Dataset",
+      "url": "https://deep-geometry.github.io/abc-dataset/",
+      "access": "public downloads",
+      "contents": "Large CAD geometry collection; no ready-made dimensioned drawing/clarification pairs.",
+      "license": "Creators retain model copyright; site references Onshape terms",
+      "selection": "Candidate only; not downloaded",
+      "fit": "Possible source for generated projections after provenance review; less direct fit than Ortho2CAD."
+    },
+    {
+      "id": "zenodo_7785223",
+      "title": "Automatic 3D CAD models reconstruction from 2D orthographic drawings",
+      "url": "https://zenodo.org/records/7785223",
+      "access": "public",
+      "contents": "Drawing reconstruction dataset derived from Fusion 360 Gallery.",
+      "license": "Zenodo record declares CC-BY-4.0, while the underlying Fusion 360 dataset carries non-commercial restrictions; downstream terms need reconciliation",
+      "selection": "Excluded from seed-v1",
+      "fit": "Do not infer unrestricted commercial use from the Zenodo label alone."
+    }
+  ]
+}

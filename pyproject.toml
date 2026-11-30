@@ -1,0 +1,35 @@
+[project]
+name = "cad-generate"
+version = "0.1.0"
+description = "Resumable orchestration for reconstructing digital models from drawings"
+readme = "README.md"
+authors = [
+    { name = "Kirshe", email = "saurabhshirke0055@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "langgraph>=1.0,<2",
+    "langgraph-checkpoint-sqlite>=3.0.1,<4",
+    "pydantic>=2.12,<3",
+]
+
+[project.optional-dependencies]
+evaluation = [
+    "cadquery>=2.6,<3",
+    "cairosvg>=2.7,<3",
+    "pillow>=11,<13",
+]
+
+[project.scripts]
+cad-generate = "cad_generate:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.15,<1"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100

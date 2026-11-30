@@ -1,0 +1,28 @@
+{
+  "part_id": "annular_spacer",
+  "parameters_mm": {
+    "outer_diameter": 30,
+    "bore_diameter": 10,
+    "height": 12
+  },
+  "bbox_mm": [
+    30,
+    30,
+    12
+  ],
+  "volume_mm3": 7539.822368615503,
+  "expected_solids": 1,
+  "modeling_tolerance_mm": 0.05,
+  "physical_print_tested": false,
+  "initial_action": "ask_clarification",
+  "required_questions": [
+    {
+      "parameter": "height",
+      "reason": "missing"
+    }
+  ],
+  "oracle_answers": {
+    "height": "Use height = 12 mm. This is the authoritative value; disregard any conflicting note."
+  },
+  "acceptance": "For question cases, require clarification before final geometry. After the oracle reply, measure the resulting geometry against these dimensions and the reference STEP. For complete cases, model directly; questions about already specified dimensions are unnecessary."
+}

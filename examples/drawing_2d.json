@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "intent": {
+    "description": "Prepare a 2D drawing specification from manually supplied floor-plan dimensions.",
+    "domain": "building",
+    "representation": "drawing_2d",
+    "purpose": "digitization",
+    "outputs": ["model_spec"]
+  },
+  "sources": [{"id": "floor_sheet", "path": "floorplan.svg", "revision": "A"}],
+  "measurements": [
+    {"key": "width", "label": "outside floor width", "value": 8, "unit": "m", "status": "observed", "minimum": 1, "evidence": [{"source_id": "floor_sheet"}]},
+    {"key": "depth", "label": "outside floor depth", "value": 6, "unit": "m", "status": "observed", "minimum": 1, "evidence": [{"source_id": "floor_sheet"}]}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "part_id": "open_tray",
+  "parameters_mm": {
+    "length": 70,
+    "width": 45,
+    "height": 20,
+    "wall_and_floor_thickness": 3
+  },
+  "bbox_mm": [
+    70,
+    45,
+    20
+  ],
+  "volume_mm3": 20568,
+  "expected_solids": 1,
+  "modeling_tolerance_mm": 0.05,
+  "physical_print_tested": false,
+  "initial_action": "ask_clarification",
+  "required_questions": [
+    {
+      "parameter": "wall_and_floor_thickness",
+      "reason": "missing"
+    }
+  ],
+  "oracle_answers": {
+    "wall_and_floor_thickness": "Use wall and floor thickness = 3 mm. This is the authoritative value; disregard any conflicting note."
+  },
+  "acceptance": "For question cases, require clarification before final geometry. After the oracle reply, measure the resulting geometry against these dimensions and the reference STEP. For complete cases, model directly; questions about already specified dimensions are unnecessary."
+}

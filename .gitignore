@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Downloaded third-party evaluation assets stay local; selection and hashes are tracked.
+evaluation/.cache/
+evaluation/seed-v1/external/
+evaluation/seed-v1/validation.json
+evaluation/agent-inputs*/
+
+# Local project databases, checkpoints and generated run artifacts.
+.cad-generate/

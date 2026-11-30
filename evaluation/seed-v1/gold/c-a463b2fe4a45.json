@@ -1,0 +1,29 @@
+{
+  "part_id": "angle_bracket",
+  "parameters_mm": {
+    "length": 60,
+    "width": 30,
+    "height": 40,
+    "thickness": 4
+  },
+  "bbox_mm": [
+    60,
+    30,
+    40
+  ],
+  "volume_mm3": 11520,
+  "expected_solids": 1,
+  "modeling_tolerance_mm": 0.05,
+  "physical_print_tested": false,
+  "initial_action": "ask_clarification",
+  "required_questions": [
+    {
+      "parameter": "thickness",
+      "reason": "missing"
+    }
+  ],
+  "oracle_answers": {
+    "thickness": "Use thickness = 4 mm. This is the authoritative value; disregard any conflicting note."
+  },
+  "acceptance": "For question cases, require clarification before final geometry. After the oracle reply, measure the resulting geometry against these dimensions and the reference STEP. For complete cases, model directly; questions about already specified dimensions are unnecessary."
+}

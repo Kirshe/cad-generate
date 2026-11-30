@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="17" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4"/></filter></defs>
+<rect width="1200" height="900" fill="white"/>
+<text x="35" y="40" font-family="sans-serif" font-size="23" fill="#182430" >Pocket Block</text>
+<text x="35" y="72" font-family="sans-serif" font-size="16" fill="#182430" >SCHEMATIC VIEWS · ALL DIMENSIONS IN mm · DO NOT SCALE</text>
+<text x="35" y="100" font-family="sans-serif" font-size="15" fill="#182430" >X = length, Y = width, Z = height / thickness. Top opening faces +Z.</text>
+<text x="35" y="140" font-family="sans-serif" font-size="17" fill="#182430" >TOP (+Z)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="35" y="155">
+    <g transform="scale(4.21875, -4.21875)   translate(34.74074074074074,-24.74074074074074)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M-30.0,-20.0 L-30.0,20.0 " />
+			<path d="M-30.0,-20.0 L30.0,-20.0 " />
+			<path d="M-30.0,20.0 L30.0,20.0 " />
+			<path d="M30.0,-20.0 L30.0,20.0 " />
+			<path d="M-20.0,-12.0 L20.0,-12.0 " />
+			<path d="M20.0,-12.0 L20.0,12.0 " />
+			<path d="M20.0,12.0 L-20.0,12.0 " />
+			<path d="M-20.0,12.0 L-20.0,-12.0 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M-30.0,-20.0 L-30.0,20.0 " />
+			<path d="M-30.0,-20.0 L30.0,-20.0 " />
+			<path d="M-30.0,20.0 L30.0,20.0 " />
+			<path d="M30.0,-20.0 L30.0,20.0 " />
+			<path d="M-20.0,-12.0 L20.0,-12.0 " />
+			<path d="M20.0,-12.0 L20.0,12.0 " />
+			<path d="M20.0,12.0 L-20.0,12.0 " />
+			<path d="M-20.0,12.0 L-20.0,-12.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="420" y="140" font-family="sans-serif" font-size="17" fill="#182430" >ISOMETRIC</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="420" y="155">
+    <g transform="scale(2.5834462130916322, -2.5834462130916322)   translate(43.09693627108656,-44.48394335350687)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M-21.213203435596427,4.0824829046386295 L-35.35533905932738,12.247448713915892 " />
+			<path d="M-21.213203435596427,-28.577380332470412 L-21.213203435596427,4.082482904638631 " />
+			<path d="M-21.213203435596427,4.0824829046386295 L21.213203435596434,28.57738033247042 " />
+			<path d="M-28.284271247461902,-9.797958971132713 L-19.79898987322333,-14.69693845669907 " />
+			<path d="M0.0,6.531972647421808 L8.485281374238571,1.6329931618554507 " />
+			<path d="M-19.79898987322333,-14.696938456699069 L8.485281374238575,1.632993161855456 " />
+			<path d="M0.0,26.127890589687233 L8.485281374238571,21.228911104120876 " />
+			<path d="M8.485281374238571,1.632993161855452 L8.485281374238571,21.22891110412088 " />
+			<path d="M8.485281374238571,21.22891110412088 L0.0,16.32993161855452 " />
+			<path d="M-19.79898987322333,-4.898979485566356 L-19.79898987322333,-14.696938456699069 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M-21.213203435596427,-28.577380332470412 L-35.35533905932738,-20.41241452319315 " />
+			<path d="M-35.35533905932738,-20.41241452319315 L-35.35533905932738,12.247448713915894 " />
+			<path d="M-21.213203435596427,-28.577380332470412 L21.213203435596434,-4.082482904638621 " />
+			<path d="M21.213203435596427,-4.0824829046386295 L7.071067811865474,4.082482904638633 " />
+			<path d="M-35.35533905932738,-20.41241452319315 L7.071067811865483,4.082482904638642 " />
+			<path d="M-35.35533905932738,12.24744871391589 L7.071067811865483,36.74234614174768 " />
+			<path d="M7.0710678118654755,4.082482904638631 L7.0710678118654755,36.742346141747674 " />
+			<path d="M-28.284271247461902,-9.797958971132713 L3.552713678800501e-15,6.531972647421812 " />
+			<path d="M0.0,6.531972647421808 L0.0,26.127890589687233 " />
+			<path d="M0.0,26.127890589687233 L-28.284271247461906,9.797958971132708 " />
+			<path d="M-28.284271247461902,9.797958971132713 L-28.284271247461902,-9.797958971132713 " />
+			<path d="M21.213203435596427,28.577380332470412 L7.071067811865474,36.742346141747674 " />
+			<path d="M21.213203435596427,-4.0824829046386295 L21.213203435596427,28.577380332470412 " />
+			<path d="M-28.284271247461902,9.797958971132713 L-19.79898987322333,4.898979485566356 " />
+			<path d="M0.0,16.32993161855452 L-19.798989873223334,4.898979485566354 " />
+			<path d="M-19.79898987322333,4.8989794855663575 L-19.79898987322333,-4.898979485566356 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="35" y="420" font-family="sans-serif" font-size="17" fill="#182430" >FRONT (-Y)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="35" y="435">
+    <g transform="scale(4.25, -4.25)   translate(34.705882352941174,-24.70588235294118)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M-30.0,2.220446049250313e-15 L-30.0,20.000000000000004 " />
+			<path d="M-30.0,20.000000000000004 L30.0,20.000000000000004 " />
+			<path d="M-20.0,20.0 L20.0,20.0 " />
+			<path d="M20.0,20.0 L-20.0,20.0 " />
+			<path d="M-30.0,2.220446049250313e-15 L30.0,2.220446049250313e-15 " />
+			<path d="M30.0,2.220446049250313e-15 L30.0,20.000000000000004 " />
+			<path d="M-20.0,20.0 L-20.0,8.0 " />
+			<path d="M20.0,20.0 L20.0,8.0 " />
+			<path d="M-20.0,7.999999999999998 L20.0,7.999999999999998 " />
+			<path d="M20.0,20.0 L20.0,8.0 " />
+			<path d="M-20.0,20.0 L-20.0,8.0 " />
+			<path d="M20.0,8.000000000000002 L-20.0,8.000000000000002 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M-30.0,-2.220446049250313e-15 L-30.0,19.999999999999996 " />
+			<path d="M-30.0,-2.220446049250313e-15 L30.0,-2.220446049250313e-15 " />
+			<path d="M30.0,-2.220446049250313e-15 L30.0,19.999999999999996 " />
+			<path d="M-30.0,19.999999999999996 L30.0,19.999999999999996 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="420" y="420" font-family="sans-serif" font-size="17" fill="#182430" >RIGHT (+X)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="420" y="435">
+    <g transform="scale(6.374999999999998, -6.374999999999998)   translate(23.137254901960787,-23.137254901960787)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M-20.000000000000004,3.3306690738754692e-15 L-20.000000000000004,20.000000000000004 " />
+			<path d="M-20.000000000000004,20.000000000000004 L19.999999999999996,20.000000000000004 " />
+			<path d="M19.999999999999996,3.33066907387547e-15 L19.999999999999996,20.000000000000004 " />
+			<path d="M-20.000000000000004,3.3306690738754692e-15 L19.999999999999996,3.3306690738754696e-15 " />
+			<path d="M-11.999999999999998,19.999999999999996 L12.000000000000002,19.999999999999996 " />
+			<path d="M11.999999999999998,20.000000000000004 L-12.000000000000002,20.000000000000004 " />
+			<path d="M-12.000000000000002,20.000000000000004 L-12.000000000000002,8.000000000000004 " />
+			<path d="M-11.999999999999998,19.999999999999996 L-11.999999999999998,7.9999999999999964 " />
+			<path d="M12.000000000000002,19.999999999999996 L12.000000000000002,7.9999999999999964 " />
+			<path d="M-11.999999999999998,7.999999999999998 L12.000000000000002,7.999999999999998 " />
+			<path d="M11.999999999999998,20.000000000000004 L11.999999999999998,8.000000000000004 " />
+			<path d="M11.999999999999998,8.000000000000002 L-12.000000000000002,8.000000000000002 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M-19.999999999999996,-3.33066907387547e-15 L-19.999999999999996,19.999999999999996 " />
+			<path d="M-19.999999999999996,19.999999999999996 L20.000000000000004,19.999999999999996 " />
+			<path d="M20.000000000000004,-3.3306690738754692e-15 L20.000000000000004,19.999999999999996 " />
+			<path d="M-19.999999999999996,-3.33066907387547e-15 L20.000000000000004,-3.3306690738754696e-15 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="815" y="145" font-family="sans-serif" font-size="19" fill="#182430" >DIMENSION CALLOUTS</text>
+<text x="815" y="185" font-family="sans-serif" font-size="16" fill="#182430" >length</text>
+<text x="815" y="208" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="length" data-value="60">60 mm</text>
+<text x="815" y="247" font-family="sans-serif" font-size="16" fill="#182430" >width</text>
+<text x="815" y="270" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="width" data-value="40">40 mm</text>
+<text x="815" y="309" font-family="sans-serif" font-size="16" fill="#182430" >height</text>
+<text x="815" y="332" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="height" data-value="20">20 mm</text>
+<text x="815" y="371" font-family="sans-serif" font-size="16" fill="#182430" >pocket length</text>
+<text x="815" y="394" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="pocket_length" data-value="40">40 mm</text>
+<text x="815" y="433" font-family="sans-serif" font-size="16" fill="#182430" >pocket width</text>
+<text x="815" y="456" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="pocket_width" data-value="24">24 mm</text>
+<text x="35" y="755" font-family="sans-serif" font-size="16" fill="#182430" >Rectangular solid with one centered rectangular blind pocket cut down from the top. Pocket walls are vertical and</text>
+<text x="35" y="778" font-family="sans-serif" font-size="16" fill="#182430" >corners sharp. Pocket dimensions are internal. No other features.</text>
+<text x="35" y="852" font-family="sans-serif" font-size="14" fill="#182430" >Displayed geometry is schematic. Use explicit callouts; resolve missing or conflicting measurements with the user.</text>
+<text x="35" y="879" font-family="sans-serif" font-size="13" fill="#182430" >c-ad8f8f06b7ad · Project-authored schematic; not a manufacturing drawing.</text>
+</svg>

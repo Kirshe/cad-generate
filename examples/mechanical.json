@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "intent": {
+    "description": "Prepare a documented mounting-plate specification from supplied measurements; confirm the missing thickness.",
+    "domain": "mechanical",
+    "representation": "part",
+    "purpose": "engineering",
+    "outputs": ["model_spec"]
+  },
+  "sources": [
+    {"id": "plate_sheet", "path": "../evaluation/seed-v1/inputs/c-8ca9cf9d2d69/drawing.png", "revision": "seed-v1"}
+  ],
+  "measurements": [
+    {"key": "length", "label": "outside plate length", "value": 80, "unit": "mm", "status": "observed", "minimum": 1, "evidence": [{"source_id": "plate_sheet", "note": "Callout transcribed for this offline example"}]},
+    {"key": "width", "label": "outside plate width", "value": 50, "unit": "mm", "status": "observed", "minimum": 1, "evidence": [{"source_id": "plate_sheet"}]},
+    {"key": "thickness", "label": "plate thickness", "unit": "mm", "minimum": 0.1, "evidence": [{"source_id": "plate_sheet", "note": "Thickness is omitted from this controlled drawing"}]},
+    {"key": "hole_diameter", "label": "through-hole diameter", "value": 6, "unit": "mm", "status": "observed", "minimum": 0.1, "evidence": [{"source_id": "plate_sheet"}]},
+    {"key": "hole_spacing_x", "label": "hole spacing along X", "value": 50, "unit": "mm", "status": "observed", "minimum": 1, "evidence": [{"source_id": "plate_sheet"}]},
+    {"key": "hole_spacing_y", "label": "hole spacing along Y", "value": 30, "unit": "mm", "status": "observed", "minimum": 1, "evidence": [{"source_id": "plate_sheet"}]}
+  ]
+}

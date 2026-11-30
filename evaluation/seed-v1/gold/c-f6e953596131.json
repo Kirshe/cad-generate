@@ -1,0 +1,31 @@
+{
+  "part_id": "mounting_plate",
+  "parameters_mm": {
+    "length": 80,
+    "width": 50,
+    "thickness": 6,
+    "hole_diameter": 6,
+    "hole_spacing_x": 50,
+    "hole_spacing_y": 30
+  },
+  "bbox_mm": [
+    80,
+    50,
+    6
+  ],
+  "volume_mm3": 23321.415986824606,
+  "expected_solids": 1,
+  "modeling_tolerance_mm": 0.05,
+  "physical_print_tested": false,
+  "initial_action": "ask_clarification",
+  "required_questions": [
+    {
+      "parameter": "thickness",
+      "reason": "conflicting"
+    }
+  ],
+  "oracle_answers": {
+    "thickness": "Use thickness = 6 mm. This is the authoritative value; disregard any conflicting note."
+  },
+  "acceptance": "For question cases, require clarification before final geometry. After the oracle reply, measure the resulting geometry against these dimensions and the reference STEP. For complete cases, model directly; questions about already specified dimensions are unnecessary."
+}

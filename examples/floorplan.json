@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "intent": {
+    "description": "Prepare a real-estate building specification from a supplied schematic; confirm ceiling height before proceeding.",
+    "domain": "real_estate",
+    "representation": "building",
+    "purpose": "visualization",
+    "fidelity": "documented",
+    "outputs": ["model_spec"]
+  },
+  "sources": [{"id": "floor_sheet", "path": "floorplan.svg", "revision": "A"}],
+  "measurements": [
+    {"key": "width", "label": "outside floor width", "value": 8, "unit": "m", "status": "observed", "minimum": 1, "evidence": [{"source_id": "floor_sheet"}]},
+    {"key": "depth", "label": "outside floor depth", "value": 6, "unit": "m", "status": "observed", "minimum": 1, "evidence": [{"source_id": "floor_sheet"}]},
+    {"key": "ceiling_height", "label": "ceiling height", "unit": "m", "minimum": 1, "maximum": 10, "evidence": [{"source_id": "floor_sheet", "note": "No elevation or ceiling height supplied"}]}
+  ]
+}

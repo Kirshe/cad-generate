@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="17" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4"/></filter></defs>
+<rect width="1200" height="900" fill="white"/>
+<text x="35" y="40" font-family="sans-serif" font-size="23" fill="#182430" >Angle Bracket</text>
+<text x="35" y="72" font-family="sans-serif" font-size="16" fill="#182430" >SCHEMATIC VIEWS · ALL DIMENSIONS IN mm · DO NOT SCALE</text>
+<text x="35" y="100" font-family="sans-serif" font-size="15" fill="#182430" >X = length, Y = width, Z = height / thickness. Top opening faces +Z.</text>
+<text x="35" y="140" font-family="sans-serif" font-size="17" fill="#182430" >TOP (+Z)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="35" y="155">
+    <g transform="scale(4.25, -4.25)   translate(4.705882352941177,-34.705882352941174)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M0.0,0.0 L0.0,30.0 " />
+			<path d="M4.0,0.0 L4.0,30.0 " />
+			<path d="M60.0,0.0 L60.0,30.0 " />
+			<path d="M60.0,30.0 L0.0,30.0 " />
+			<path d="M0.0,0.0 L60.0,0.0 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M0.0,0.0 L0.0,30.0 " />
+			<path d="M0.0,30.0 L4.0,30.0 " />
+			<path d="M4.0,0.0 L4.0,30.0 " />
+			<path d="M0.0,0.0 L4.0,0.0 " />
+			<path d="M4.0,30.0 L60.0,30.0 " />
+			<path d="M60.0,0.0 L60.0,30.0 " />
+			<path d="M4.0,0.0 L60.0,0.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="420" y="140" font-family="sans-serif" font-size="17" fill="#182430" >ISOMETRIC</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="420" y="155">
+    <g transform="scale(3.333478984634364, -3.333478984634364)   translate(34.284009086575274,-56.62252585663239)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M0.0,0.0 L0.0,24.494897427831784 " />
+			<path d="M-28.284271247461902,40.824829046386306 L3.552713678800501e-15,24.49489742783178 " />
+			<path d="M42.42640687119285,48.98979485566357 L-7.105427357601002e-15,24.494897427831777 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M0.0,0.0 L-28.284271247461906,16.329931618554525 " />
+			<path d="M-28.284271247461902,16.32993161855452 L-28.284271247461902,40.824829046386306 " />
+			<path d="M-28.284271247461902,40.824829046386306 L-25.45584412271571,42.45782220824176 " />
+			<path d="M-25.45584412271571,17.962924780409974 L-25.45584412271571,42.45782220824176 " />
+			<path d="M-28.284271247461902,16.32993161855452 L-25.45584412271571,17.962924780409974 " />
+			<path d="M-4.440892098500626e-16,3.265986323710905 L-25.455844122715714,17.962924780409978 " />
+			<path d="M-4.440892098500626e-16,27.76088375154269 L-25.455844122715714,42.457822208241765 " />
+			<path d="M0.0,3.2659863237109046 L0.0,27.76088375154269 " />
+			<path d="M4.440892098500626e-16,27.76088375154269 L39.59797974644667,50.62278801751903 " />
+			<path d="M39.59797974644666,26.127890589687237 L39.59797974644666,50.62278801751902 " />
+			<path d="M4.440892098500626e-16,3.265986323710905 L39.59797974644667,26.127890589687244 " />
+			<path d="M42.42640687119285,24.494897427831784 L39.59797974644666,26.127890589687237 " />
+			<path d="M42.42640687119285,48.98979485566357 L39.59797974644666,50.62278801751902 " />
+			<path d="M42.42640687119285,24.494897427831784 L42.42640687119285,48.98979485566357 " />
+			<path d="M0.0,0.0 L42.42640687119286,24.49489742783179 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="35" y="420" font-family="sans-serif" font-size="17" fill="#182430" >FRONT (-Y)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="35" y="435">
+    <g transform="scale(4.21875, -4.21875)   translate(4.7407407407407405,-44.74074074074074)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M0.0,40.0 L0.0,0.0 " />
+			<path d="M0.0,40.0 L4.0,40.0 " />
+			<path d="M4.0,4.0000000000000036 L4.0,40.0 " />
+			<path d="M4.0,4.0000000000000036 L60.0,4.0000000000000036 " />
+			<path d="M60.0,3.3306690738754696e-15 L60.0,4.0000000000000036 " />
+			<path d="M60.0,3.3306690738754696e-15 L0.0,3.3306690738754696e-15 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M0.0,0.0 L0.0,40.0 " />
+			<path d="M0.0,40.0 L4.0,40.0 " />
+			<path d="M4.0,4.0 L4.0,40.0 " />
+			<path d="M4.0,4.0 L60.0,4.0 " />
+			<path d="M60.0,0.0 L60.0,4.0 " />
+			<path d="M0.0,0.0 L60.0,0.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="420" y="420" font-family="sans-serif" font-size="17" fill="#182430" >RIGHT (+X)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.0" height="225.0" x="420" y="435">
+    <g transform="scale(4.218749999999999, -4.218749999999999)   translate(4.740740740740741,-44.74074074074074)" stroke-width="1.0" fill="none">
+       
+       <g stroke="rgb(160,160,160)" fill="none" stroke-dasharray="1.0,1.0">
+			<path d="M0.0,0.0 L0.0,40.0 " />
+			<path d="M0.0,0.0 L30.0,3.697785493223493e-31 " />
+			<path d="M30.0,40.0 L30.0,0.0 " />
+			<path d="M0.0,40.0 L30.0,40.0 " />
+			<path d="M4.440892098500626e-16,3.9999999999999996 L30.0,3.9999999999999996 " />
+
+       </g>
+
+       
+       <g stroke="rgb(0,0,0)" fill="none">
+			<path d="M4.440892098500626e-16,40.0 L30.0,40.0 " />
+			<path d="M4.440892098500626e-16,3.9999999999999996 L4.440892098500626e-16,40.0 " />
+			<path d="M30.0,3.9999999999999996 L30.0,40.0 " />
+			<path d="M6.661338147750939e-15,3.9999999999999933 L30.000000000000007,3.9999999999999933 " />
+			<path d="M6.661338147750939e-15,-6.661338147750939e-15 L6.661338147750939e-15,3.9999999999999933 " />
+			<path d="M30.000000000000007,-6.661338147750939e-15 L30.000000000000007,3.9999999999999933 " />
+			<path d="M6.661338147750939e-15,-6.661338147750939e-15 L30.000000000000007,-6.661338147750939e-15 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="815" y="145" font-family="sans-serif" font-size="19" fill="#182430" >DIMENSION CALLOUTS</text>
+<text x="815" y="185" font-family="sans-serif" font-size="16" fill="#182430" >length</text>
+<text x="815" y="208" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="length" data-value="60">60 mm</text>
+<text x="815" y="247" font-family="sans-serif" font-size="16" fill="#182430" >width</text>
+<text x="815" y="270" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="width" data-value="30">30 mm</text>
+<text x="815" y="309" font-family="sans-serif" font-size="16" fill="#182430" >height</text>
+<text x="815" y="332" font-family="sans-serif" font-size="18" fill="#182430" data-parameter="height" data-value="40">40 mm</text>
+<text x="35" y="755" font-family="sans-serif" font-size="16" fill="#182430" >Solid L bracket: horizontal foot and vertical web share one uniform thickness. Length and height are outside</text>
+<text x="35" y="778" font-family="sans-serif" font-size="16" fill="#182430" >dimensions. Width is the extrusion along Y. No holes or edge treatment.</text>
+<text x="35" y="852" font-family="sans-serif" font-size="14" fill="#182430" >Displayed geometry is schematic. Use explicit callouts; resolve missing or conflicting measurements with the user.</text>
+<text x="35" y="879" font-family="sans-serif" font-size="13" fill="#182430" >c-a463b2fe4a45 · Project-authored schematic; not a manufacturing drawing.</text>
+</svg>
