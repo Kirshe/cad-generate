@@ -45,10 +45,12 @@ class Orchestrator:
         *,
         registry: CapabilityRegistry | None = None,
         planner: Planner | None = None,
+        interpreter=None,
     ):
         self.store = ProjectStore(root)
         self.registry = registry or default_registry()
         self.planner = planner or ScriptedPlanner()
+        self.interpreter = interpreter
         self._checkpoints = sqlite3.connect(
             self.store.root / "checkpoints.sqlite", check_same_thread=False
         )
@@ -82,6 +84,34 @@ class Orchestrator:
         with self.store.lock(project_id):
             return self._drive(project_id)
 
+    def create_drawing(self, paths, prompt, **kwargs):
+        from .drawing_flow import DrawingFlow
+
+        return DrawingFlow(self).create(paths, prompt, **kwargs)
+
+    def approve(self, project_id, fingerprint):
+        from .drawing_flow import DrawingFlow
+
+        return DrawingFlow(self).approve(project_id, fingerprint)
+
+    def submit_proposal(self, project_id, proposal, expected_revision):
+        from .drawing_flow import DrawingFlow
+        from .models import DrawingProposal
+
+        if not isinstance(proposal, DrawingProposal):
+            raise TypeError("Supply a typed DrawingProposal")
+        return DrawingFlow(self).submit(project_id, proposal, expected_revision)
+
+    def choose(self, project_id, question_id, choice):
+        from .drawing_flow import DrawingFlow
+
+        return DrawingFlow(self).choose(project_id, question_id, choice)
+
+    def repair(self, project_id, feedback=None):
+        from .drawing_flow import DrawingFlow
+
+        return DrawingFlow(self).repair(project_id, feedback)
+
     def _drive(self, project_id):
         project = self.store.get(project_id)
         if project.status in (
@@ -96,6 +126,13 @@ class Orchestrator:
                 except (ValueError, OSError) as exc:
                     return self._fail(project_id, str(exc))
             return project
+        if project.drawing_request:
+            from .drawing_flow import DrawingFlow
+
+            blocked = DrawingFlow(self).preflight(project)
+            if blocked is not None:
+                return blocked
+            project = self.store.get(project_id)
         config = {
             "configurable": {"thread_id": project_id},
             "recursion_limit": project.budget.max_task_attempts * 4 + 30,
@@ -132,6 +169,8 @@ class Orchestrator:
                 measurements = dict(project.measurements)
                 for question_id, answer in answers.items():
                     key = pending[question_id].measurement_key
+                    if key is None:
+                        raise ValueError("Use choose to answer intent questions")
                     measurements[key] = self._confirmed(measurements[key], answer)
                 rounds = [
                     round_.model_copy(
@@ -402,6 +441,9 @@ class Orchestrator:
             "task": task.model_dump(mode="json"),
             "capability_version": capability.version,
             "intent": project.intent.model_dump(mode="json"),
+            "drawing_proposal": project.drawing_proposal.model_dump(mode="json")
+            if project.drawing_proposal
+            else None,
             "measurements": {
                 key: project.measurements[key].model_dump(mode="json") for key in task.measurements
             },

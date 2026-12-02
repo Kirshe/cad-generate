@@ -14,14 +14,22 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+cad = [
+    "cadquery>=2.6,<3",
+    "pillow>=11,<13",
+]
 evaluation = [
     "cadquery>=2.6,<3",
     "cairosvg>=2.7,<3",
     "pillow>=11,<13",
 ]
+mcp = [
+    "mcp>=2,<3",
+]
 
 [project.scripts]
 cad-generate = "cad_generate:main"
+cad-generate-mcp = "cad_generate.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

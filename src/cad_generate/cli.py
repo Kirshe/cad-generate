@@ -16,7 +16,7 @@ def main(argv=None):
 
     parser = argparse.ArgumentParser(
         prog="cad-generate",
-        description="Local, resumable drawing-reconstruction workflow foundation.",
+        description="Resumable drawing intake, clarification, review and mechanical CAD generation.",
     )
     parser.add_argument(
         "--workspace",
@@ -44,6 +44,45 @@ def main(argv=None):
         "events", help="Print the append-only project event log as JSON lines"
     )
     events.add_argument("project_id")
+    ingest = commands.add_parser(
+        "ingest", help="Interpret drawing images/PDFs and prepare a reviewable CAD proposal"
+    )
+    ingest.add_argument("drawings", type=Path, nargs="+")
+    ingest.add_argument(
+        "--request", required=True, help="What should be reconstructed and how it will be used"
+    )
+    ingest.add_argument(
+        "--outputs",
+        nargs="+",
+        choices=("step", "stl", "glb", "dxf", "cadquery_script", "model_spec"),
+    )
+    ingest.add_argument(
+        "--proposal",
+        type=Path,
+        help="Import a manually authored proposal for offline development; skips vision",
+    )
+    ingest.add_argument("--max-model-calls", type=int, default=4)
+    ingest.add_argument("--max-model-output-tokens", type=int, default=20000)
+    approve = commands.add_parser(
+        "approve", help="Approve the displayed proposal fingerprint and generate CAD"
+    )
+    approve.add_argument("project_id")
+    approve.add_argument("--fingerprint", required=True)
+    choose = commands.add_parser("choose", help="Answer an intent question and resume")
+    choose.add_argument("project_id")
+    choose.add_argument("question", help="Question ID or target: representation/purpose")
+    choose.add_argument("choice")
+    repair = commands.add_parser(
+        "repair", help="Request a bounded model-assisted geometry repair; returns to review"
+    )
+    repair.add_argument("project_id")
+    repair.add_argument(
+        "--feedback", help="Correction to the feature plan; defaults to recorded task results"
+    )
+    usage = commands.add_parser(
+        "usage", help="Show persisted model calls, model versions and token usage"
+    )
+    usage.add_argument("project_id")
     for name, help_ in (
         ("answer", "Answer a pending measurement question and resume"),
         ("revise", "Explicitly correct a measurement and rebuild affected tasks"),
@@ -59,7 +98,7 @@ def main(argv=None):
         return
 
     from .runtime import Answer, Job, Orchestrator
-    from .runtime.models import ProjectStatus
+    from .runtime.models import Budget, DrawingProposal, ProjectStatus
     from .runtime.store import ProjectBusy
 
     def load_job(path):
@@ -82,7 +121,39 @@ def main(argv=None):
                 for event in runtime.store.events(args.project_id):
                     print(event.model_dump_json())
                 return
-            if args.command == "create":
+            if args.command == "usage":
+                from .models_api import CallJournal
+
+                runtime.store.get(args.project_id)
+                print(json.dumps(CallJournal(runtime.store).describe(args.project_id), indent=2))
+                return
+            if args.command == "ingest":
+                proposal = (
+                    DrawingProposal.model_validate_json(args.proposal.read_text())
+                    if args.proposal
+                    else None
+                )
+                project = runtime.create_drawing(
+                    args.drawings,
+                    args.request,
+                    outputs=args.outputs,
+                    proposal=proposal,
+                    budget=Budget(
+                        max_model_calls=args.max_model_calls,
+                        max_model_output_tokens=args.max_model_output_tokens,
+                    ),
+                )
+                # Print the ID even if provider configuration/network intake subsequently fails.
+                if not args.json:
+                    print(f"Created project: {project.id}", flush=True)
+                project = runtime.run(project.id)
+            elif args.command == "approve":
+                project = runtime.approve(args.project_id, args.fingerprint)
+            elif args.command == "choose":
+                project = runtime.choose(args.project_id, args.question, args.choice)
+            elif args.command == "repair":
+                project = runtime.repair(args.project_id, args.feedback)
+            elif args.command == "create":
                 project = runtime.create(load_job(args.job), base_dir=args.job.resolve().parent)
             elif args.command == "run":
                 path = Path(args.target)
@@ -118,8 +189,39 @@ def main(argv=None):
                 )
                 if project.plan:
                     print(f"Plan: {project.plan.rationale}")
+                if project.drawing_proposal:
+                    from .runtime.drawing_flow import review_fingerprint
+
+                    print(f"Interpretation: {project.drawing_proposal.summary}")
+                    print(
+                        f"Intent: {project.intent.representation}; {project.intent.purpose}; {project.intent.fidelity}"
+                    )
+                    print(f"Requested outputs: {', '.join(project.intent.outputs)}")
+                    for measurement in project.measurements.values():
+                        print(
+                            f"  {measurement.key}: {measurement.value} {measurement.unit} ({measurement.status}) — {measurement.label}"
+                        )
+                        if measurement.note:
+                            print(f"    {measurement.note}")
+                        for evidence in measurement.evidence:
+                            print(
+                                f"    Evidence: {evidence.source_id}, page {evidence.page}, region {evidence.region}: {evidence.note}"
+                            )
+                    for limitation in project.drawing_proposal.limitations:
+                        print(f"Limitation: {limitation}")
+                    if project.status == ProjectStatus.AWAITING_REVIEW:
+                        print("Feature plan:")
+                        print(project.drawing_proposal.design.model_dump_json(indent=2))
+                        print(f"Review fingerprint: {review_fingerprint(project)}")
+                        print(
+                            f"Generate: cad-generate --workspace {runtime.store.root} approve {project.id} --fingerprint {review_fingerprint(project)}"
+                        )
                 for question in project.pending_questions:
-                    print(f"Question [{question.measurement_key}]: {question.prompt}")
+                    print(
+                        f"Question [{question.measurement_key or question.intent_target}]: {question.prompt}"
+                    )
+                    if question.choices:
+                        print(f"  Choices: {', '.join(question.choices)}")
                     for evidence in question.evidence:
                         print(
                             f"  Source: {evidence.source_id}, page {evidence.page}, region {evidence.region}"
@@ -135,10 +237,12 @@ def main(argv=None):
                             print(f"  Check {check.name}: {check.status}")
                 if project.error:
                     print(f"Error: {project.error}")
-            if args.command in ("run", "answer", "revise"):
+            if args.command in ("run", "answer", "revise", "ingest", "approve", "choose", "repair"):
                 code = {
                     ProjectStatus.COMPLETED: 0,
                     ProjectStatus.AWAITING_INPUT: 3,
+                    ProjectStatus.AWAITING_REVIEW: 3,
+                    ProjectStatus.AWAITING_INTERPRETATION: 3,
                     ProjectStatus.UNSUPPORTED: 4,
                 }.get(project.status, 1)
                 if code:

@@ -43,6 +43,11 @@ class TaskContext:
             self.project.id, self.task.id, self.input_hash, name, kind, value
         )
 
+    def emit_blob(self, name, kind, content):
+        return self.store.write_blob(
+            self.project.id, self.task.id, self.input_hash, name, kind, content
+        )
+
 
 @dataclass(frozen=True)
 class Capability:
@@ -155,7 +160,7 @@ class CapabilityRegistry:
         )
         if not artifact.path.startswith(expected):
             raise ValueError("Artifact belongs to another project or task")
-        context.store.read_artifact(artifact)
+        context.store.read_blob(artifact)
 
 
 class EmptyArguments(Record):
@@ -301,4 +306,7 @@ def default_registry() -> CapabilityRegistry:
             artifact_kinds=("validation_report",),
         )
     )
+    from .mechanical import register_mechanical
+
+    register_mechanical(registry)
     return registry

@@ -11,10 +11,10 @@ class Planner(Protocol):
 
 
 class ScriptedPlanner:
-    """Route explicit intent, without inferring intent or reading drawing pixels.
+    """Build deterministic task graphs from explicit intent or a reviewed drawing proposal.
 
-    A live model adapter can implement Planner without owning execution or state.
-    Until then only model_spec is advertised as a supported deliverable.
+    Legacy scripted jobs produce model_spec; supported drawing proposals use the
+    native mechanical route. The planner does not interpret drawing pixels.
     """
 
     ROUTES: ClassVar[dict[str, str]] = {
@@ -24,9 +24,13 @@ class ScriptedPlanner:
     }
 
     def plan(self, project: Project, capabilities: CapabilityRegistry) -> WorkPlan:
+        if project.drawing_proposal:
+            from .mechanical import mechanical_plan
+
+            return mechanical_plan(project, capabilities)
         if set(project.intent.outputs) != {"model_spec"}:
             raise UnsupportedCapability(
-                "This foundation exports model_spec JSON only. CAD/mesh export backends are not connected yet."
+                "Scripted jobs export model_spec JSON only. Use ingest and review a supported mechanical proposal for CAD/mesh export."
             )
         capability = self.ROUTES.get(project.intent.representation)
         if capability is None:

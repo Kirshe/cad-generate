@@ -1,4 +1,4 @@
-"""Local orchestration foundation; no live model calls or CAD code execution."""
+"""Durable local orchestration, drawing clarification and reviewed CAD generation."""
 
 from .capabilities import Capability, CapabilityRegistry, default_registry
 from .engine import Orchestrator

@@ -17,3 +17,11 @@ evaluation/agent-inputs*/
 
 # Local project databases, checkpoints and generated run artifacts.
 .cad-generate/
+
+# Credentials are supplied through the process environment.
+.env
+.env.*
+!.env.example
+
+# Machine-specific launch paths for the local CAD MCP connection.
+.codex/config.toml

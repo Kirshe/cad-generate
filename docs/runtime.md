@@ -1,5 +1,13 @@
 # Orchestration foundation
 
+This document describes the original scripted foundation. The subsequent
+[drawing-to-CAD flow](drawing-to-cad.md) adds a direct vision API adapter,
+fingerprinted proposal review, binary artifacts and a mechanical CAD backend.
+The limitations below concerning absent image/CAD capabilities apply to the
+original scripted jobs, not the new `ingest` flow.
+The [MCP interface](mcp.md) adds external-agent interpretation and the
+`awaiting_interpretation` state while retaining the same project execution loop.
+
 The first increment implements a local, durable workflow runtime with **scripted
 planning and manually supplied measurements**. It does not make model API calls,
 interpret drawing pixels, reconstruct linework, generate geometry, or execute

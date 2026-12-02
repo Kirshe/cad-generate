@@ -7,6 +7,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, JsonValue, model_validator
 
+from ..geometry.spec import Design
+
 
 def new_id() -> str:
     return uuid4().hex
@@ -29,6 +31,8 @@ class ProjectStatus(StrEnum):
     CREATED = "created"
     RUNNING = "running"
     AWAITING_INPUT = "awaiting_input"
+    AWAITING_REVIEW = "awaiting_review"
+    AWAITING_INTERPRETATION = "awaiting_interpretation"
     FAILED = "failed"
     BUDGET_EXHAUSTED = "budget_exhausted"
     UNSUPPORTED = "unsupported"
@@ -114,6 +118,64 @@ class SourceDocument(Record):
 
 class Budget(Record):
     max_task_attempts: int = Field(default=20, ge=1, le=1000)
+    max_model_calls: int = Field(default=4, ge=1, le=100)
+    max_model_output_tokens: int = Field(default=20000, ge=16, le=1000000)
+
+
+class DrawingRequest(Record):
+    prompt: str = Field(min_length=1, max_length=16000)
+    outputs: list[Literal["step", "stl", "glb", "dxf", "cadquery_script", "model_spec"]] = Field(
+        default_factory=list
+    )
+    interpreter: Literal["provider", "external_agent"] = "provider"
+
+
+class IntentClarification(Record):
+    target: Literal["representation", "purpose"]
+    prompt: str = Field(min_length=1)
+    choices: list[str] = Field(min_length=2, max_length=5)
+
+    @model_validator(mode="after")
+    def valid_choices(self):
+        allowed = {
+            "representation": {"part", "drawing_2d", "building", "assembly", "surface"},
+            "purpose": {"digitization", "visualization", "engineering", "printing"},
+        }
+        if len(set(self.choices)) != len(self.choices) or set(self.choices) - allowed[self.target]:
+            raise ValueError("Invalid intent choices")
+        return self
+
+
+class DrawingProposal(Record):
+    intent: Intent
+    summary: str = Field(min_length=1)
+    measurements: list[Measurement] = Field(max_length=100)
+    design: Design | None
+    intent_questions: list[IntentClarification] = Field(default_factory=list, max_length=2)
+    limitations: list[str] = Field(default_factory=list)
+    unsupported_reason: str | None = None
+
+    @model_validator(mode="after")
+    def proposal_contract(self):
+        keys = [m.key for m in self.measurements]
+        if len(keys) != len(set(keys)):
+            raise ValueError("Duplicate proposal measurement")
+        if any(m.status == "confirmed" for m in self.measurements):
+            raise ValueError("Models cannot confirm measurements on behalf of the user")
+        if any(m.status in ("observed", "derived") and not m.evidence for m in self.measurements):
+            raise ValueError("Observed/derived measurements need source evidence")
+        if self.design:
+            references = self.design.references()
+            if references - set(keys):
+                raise ValueError("Geometry references unknown measurements")
+            if {m.key for m in self.measurements if m.required} - references:
+                raise ValueError("Required measurements must be used by geometry")
+        if not self.design and not self.unsupported_reason and not self.intent_questions:
+            raise ValueError("A missing design needs an explicit limitation or intent question")
+        targets = [q.target for q in self.intent_questions]
+        if len(targets) != len(set(targets)):
+            raise ValueError("Duplicate intent clarification")
+        return self
 
 
 class Job(Record):
@@ -122,6 +184,8 @@ class Job(Record):
     sources: list[SourceInput] = Field(default_factory=list)
     measurements: list[Measurement] = Field(default_factory=list)
     budget: Budget = Field(default_factory=Budget)
+    drawing_request: DrawingRequest | None = None
+    drawing_proposal: DrawingProposal | None = None
 
     @model_validator(mode="after")
     def unique_inputs(self):
@@ -135,6 +199,22 @@ class Job(Record):
         for measurement in self.measurements:
             if any(e.source_id not in source_ids for e in measurement.evidence):
                 raise ValueError(f"Unknown evidence source for {measurement.key}")
+        if self.drawing_proposal and not self.drawing_request:
+            raise ValueError("A drawing proposal needs its original drawing request")
+        if self.drawing_request and not self.sources:
+            raise ValueError("Drawing intake requires at least one source")
+        if self.drawing_proposal:
+            if (
+                self.intent != self.drawing_proposal.intent
+                or self.measurements != self.drawing_proposal.measurements
+            ):
+                raise ValueError("Imported proposal must match the job intent and measurements")
+            if any(
+                e.source_id not in source_ids
+                for m in self.drawing_proposal.measurements
+                for e in m.evidence
+            ):
+                raise ValueError("Imported proposal cites an unknown source")
         return self
 
 
@@ -220,12 +300,26 @@ class TaskState(Record):
 
 class Question(Record):
     id: str
-    measurement_key: Identifier
+    measurement_key: Identifier | None = None
     task_id: Identifier
     prompt: str
-    reason: Literal["missing", "assumption_requires_confirmation"]
+    reason: Literal["missing", "assumption_requires_confirmation", "intent_ambiguous"]
     evidence: list[Evidence] = Field(default_factory=list)
-    answer: Answer | None = None
+    answer: Answer | str | None = None
+    intent_target: Literal["representation", "purpose"] | None = None
+    choices: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def question_contract(self):
+        if self.intent_target:
+            if self.measurement_key is not None or self.reason != "intent_ambiguous":
+                raise ValueError("Choice questions must target intent only")
+            IntentClarification(target=self.intent_target, prompt=self.prompt, choices=self.choices)
+            if self.answer is not None and self.answer not in self.choices:
+                raise ValueError("Intent answer must be a declared choice")
+        elif self.measurement_key is None or self.choices or isinstance(self.answer, str):
+            raise ValueError("Measurement questions need a measurement key and numeric answer")
+        return self
 
 
 class QuestionRound(Record):
@@ -249,6 +343,10 @@ class Project(Record):
     tasks: dict[str, TaskState] = Field(default_factory=dict)
     question_rounds: list[QuestionRound] = Field(default_factory=list)
     error: str | None = None
+    drawing_request: DrawingRequest | None = None
+    drawing_proposal: DrawingProposal | None = None
+    approved_fingerprint: str | None = None
+    review_fingerprint: str | None = None
 
     @property
     def pending_questions(self) -> list[Question]:

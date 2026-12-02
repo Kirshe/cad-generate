@@ -104,6 +104,8 @@ class ProjectStore:
             sources=sources,
             measurements={m.key: m for m in job.measurements},
             budget=job.budget,
+            drawing_request=job.drawing_request,
+            drawing_proposal=job.drawing_proposal,
         )
         with self.connect() as db, db:
             db.execute(
@@ -197,9 +199,14 @@ class ProjectStore:
     def write_artifact(
         self, project_id: str, task_id: str, input_hash: str, name: str, kind: str, value
     ) -> Artifact:
+        content = (canonical(value) + "\n").encode()
+        return self.write_blob(project_id, task_id, input_hash, name, kind, content)
+
+    def write_blob(
+        self, project_id: str, task_id: str, input_hash: str, name: str, kind: str, content: bytes
+    ) -> Artifact:
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}", name) or ".." in name:
             raise ValueError("Artifact name must be a simple file name")
-        content = (canonical(value) + "\n").encode()
         digest = hashlib.sha256(content).hexdigest()
         relative = f"projects/{project_id}/artifacts/{task_id}/{input_hash}/{digest}-{name}"
         self._write(relative, content)
@@ -217,10 +224,13 @@ class ProjectStore:
         )
 
     def read_artifact(self, artifact: Artifact):
+        return json.loads(self.read_blob(artifact))
+
+    def read_blob(self, artifact: Artifact) -> bytes:
         path = self.path(artifact.path)
         if file_hash(path) != artifact.sha256:
             raise ValueError(f"Artifact checksum mismatch: {artifact.name}")
-        return json.loads(path.read_text())
+        return path.read_bytes()
 
     def verify_files(self, project: Project):
         for source in project.sources:
@@ -229,4 +239,4 @@ class ProjectStore:
         for state in project.tasks.values():
             if state.status == "succeeded" and state.outcome:
                 for artifact in state.outcome.artifacts:
-                    self.read_artifact(artifact)
+                    self.read_blob(artifact)
