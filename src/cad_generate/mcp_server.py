@@ -85,6 +85,32 @@ def create_server(workspace=".cad-generate", input_roots=None):
             )
         return CallToolResult(content=blocks)
 
+    @server.tool(annotations=READ, structured_output=False)
+    def cad_get_source_page(
+        project_id: str, source_id: str, page: Annotated[int, Field(strict=True, ge=1)]
+    ) -> CallToolResult:
+        """Render exactly one 1-based page of a managed PDF as native PNG image content. Metadata identifies the source, requested page, and total pages."""
+        preview, source = call(service.source_page, project_id, source_id, page)
+        metadata = {
+            "source_id": source.id,
+            "page": page,
+            "page_count": preview.count,
+            "original_name": source.original_name,
+            "sha256": source.sha256,
+            "uri": f"cad://projects/{project_id}/sources/{source_id}",
+            "width_px": preview.width,
+            "height_px": preview.height,
+            "png_bytes": len(preview.png),
+        }
+        return CallToolResult(
+            content=[
+                TextContent(type="text", text=json.dumps(metadata)),
+                ImageContent(
+                    type="image", data=base64.b64encode(preview.png).decode(), mimeType="image/png"
+                ),
+            ]
+        )
+
     @server.tool(annotations=WRITE)
     def cad_submit_proposal(
         project_id: str,

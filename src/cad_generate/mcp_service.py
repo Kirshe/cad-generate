@@ -6,9 +6,10 @@ import re
 from io import BytesIO
 from pathlib import Path
 
+from . import pdf_preview
 from .runtime import Answer, Orchestrator
 from .runtime.models import DrawingProposal, ProjectStatus
-from .runtime.store import canonical, file_hash
+from .runtime.store import canonical
 
 MIME = {
     "step": "model/step",
@@ -17,12 +18,18 @@ MIME = {
     "dxf": "image/vnd.dxf",
     "cadquery_script": "text/x-python",
 }
+MAX_SOURCE_BYTES = 16 * 1024**2
+PDF_UNAVAILABLE = "PDF page previews require pdfinfo and pdftoppm on a host with process limits"
 
 WORKFLOW = """You are the drawing interpreter for this CAD MCP server. No separate model API is
-called by these tools. Create a project, read its source image(s), then submit a typed
-DrawingProposal. Consult cad_get_capabilities for the proposal schema and backend limits.
+called by these tools. Create a project, inspect its drawings, then submit a typed DrawingProposal.
+Use cad_get_source for raster drawings and original file links. For PDFs, use cad_get_source_page
+with a source ID and 1-based page; use the returned page count to inspect relevant pages individually.
+Consult cad_get_capabilities for the proposal schema and backend limits.
 Read dimensions from callouts; missing or conflicting values stay unknown. Do not invent
 dimensions or mark your own observations confirmed. Evidence uses sheet_1, sheet_2, etc.
+For PDFs cite both Evidence.source_id (one ID per file) and Evidence.page (1-based within that file).
+Check pdf_page_citations in the submit response; verify deferred citations against the original.
 Ask the user the returned numeric/intent questions. Present the complete proposal,
 measurements and limitations for review. Call cad_approve only after authorization of
 that exact fingerprint; synthetic integration tests may simulate fixture approval.
@@ -54,7 +61,7 @@ def project_view(project):
         for a in state.outcome.artifacts
     ]
     next_action = {
-        ProjectStatus.AWAITING_INTERPRETATION: "Read source images and submit a drawing proposal.",
+        ProjectStatus.AWAITING_INTERPRETATION: "Inspect drawings with cad_get_source or cad_get_source_page and submit a drawing proposal.",
         ProjectStatus.AWAITING_INPUT: "Ask the user the pending questions and record their answers.",
         ProjectStatus.AWAITING_REVIEW: "Present the proposal and current measurements; approve the exact fingerprint after authorization.",
         ProjectStatus.COMPLETED: "Inspect the validation report and retrieve artifacts.",
@@ -93,7 +100,7 @@ class CADService:
                 continue
             if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".pdf"}:
                 raise ValueError("Drawing inputs must be PNG, JPEG, WebP or PDF")
-            if path.stat().st_size > 16 * 1024**2:
+            if path.stat().st_size > MAX_SOURCE_BYTES:
                 raise ValueError("Drawing input exceeds 16 MiB")
             data = path.read_bytes()
             self.source_mime(data, path.suffix)
@@ -131,9 +138,16 @@ class CADService:
                 "proposal_schema": DrawingProposal.model_json_schema(),
                 "capabilities": runtime.registry.describe(),
                 "input_roots": [str(p) for p in self.input_roots],
+                "pdf_page_preview": {
+                    "available": pdf_preview.Poppler.discover() is not None,
+                    "tool": "cad_get_source_page",
+                    "backend": "Poppler (pdfinfo and pdftoppm)",
+                    "max_edge_px": pdf_preview.MAX_EDGE,
+                    "max_png_bytes": pdf_preview.MAX_PNG_BYTES,
+                },
                 "limits": {
                     "source_files": 8,
-                    "source_bytes_total": 16 * 1024**2,
+                    "source_bytes_total": MAX_SOURCE_BYTES,
                     "inline_source_bytes": 4 * 1024**2,
                     "artifact_chunk_bytes": 262144,
                 },
@@ -172,8 +186,75 @@ class CADService:
 
     def submit_proposal(self, project_id, proposal, expected_revision):
         typed = DrawingProposal.model_validate_json(canonical(proposal))
+        citations = []
+
+        def validate_pdf_citations(project):
+            citations.extend(self._validate_pdf_citations(runtime.store, project, typed))
+
         with Orchestrator(self.workspace) as runtime:
-            return project_view(runtime.submit_proposal(project_id, typed, expected_revision))
+            view = project_view(
+                runtime.submit_proposal(
+                    project_id, typed, expected_revision, validate_evidence=validate_pdf_citations
+                )
+            )
+        if citations:
+            view["pdf_page_citations"] = citations
+        return view
+
+    def _validate_pdf_citations(self, store, project, proposal):
+        def highest_pages(measurements):
+            highest = {}
+            for measurement in measurements:
+                for evidence in measurement.evidence:
+                    source_id = evidence.source_id
+                    highest[source_id] = max(evidence.page, highest.get(source_id, 1))
+            return highest
+
+        incoming = highest_pages(proposal.measurements)
+        # Geometry-only submissions retain the effective measurements, including
+        # their evidence and user answers. Check both sets before reporting success.
+        retained = highest_pages(project.measurements.values()) if project.drawing_proposal else {}
+        pdfs = [
+            source
+            for source in project.sources
+            if (source.id in incoming or source.id in retained)
+            and Path(source.path).suffix.lower() == ".pdf"
+        ]
+        if not pdfs:
+            return []
+        backend = pdf_preview.Poppler.discover()
+        results = []
+        for source in pdfs:
+            reason = None
+            if source.size_bytes > MAX_SOURCE_BYTES:
+                reason = "PDF source exceeds the 16 MiB preview limit"
+            elif backend is None:
+                reason = PDF_UNAVAILABLE
+            else:
+                content = self._source_bytes(store.path(source.path), source)
+                try:
+                    count = backend.page_count(content)
+                except pdf_preview.PDFPreviewError as exc:
+                    reason = str(exc)
+                except OSError:
+                    reason = "PDF preview could not prepare temporary files"
+            if reason is not None:
+                results.append({"source_id": source.id, "status": "deferred", "reason": reason})
+                continue
+            page = retained.get(source.id, 0)
+            if page > count:
+                raise ValueError(
+                    f"Retained measurement evidence for {source.id}: page {page} is out of range "
+                    f"(1–{count}). Geometry-only repairs cannot change existing evidence; "
+                    "verify the original PDFs and submit corrected evidence in a new project."
+                )
+            page = incoming.get(source.id, 0)
+            if page > count:
+                raise ValueError(
+                    f"PDF evidence for {source.id}: page {page} is out of range (1–{count})"
+                )
+            results.append({"source_id": source.id, "status": "checked", "page_count": count})
+        return results
 
     def run(self, project_id):
         with Orchestrator(self.workspace) as runtime:
@@ -215,7 +296,18 @@ class CADService:
                 runtime.revise(project_id, measurement, Answer(value=value, unit=unit))
             )
 
-    def source(self, project_id, source_id):
+    @staticmethod
+    def _source_bytes(path, source):
+        with path.open("rb") as stream:
+            content = stream.read(source.size_bytes + 1)
+        if (
+            len(content) != source.size_bytes
+            or hashlib.sha256(content).hexdigest() != source.sha256
+        ):
+            raise ValueError("Source checksum mismatch")
+        return content
+
+    def _source(self, project_id, source_id, *, pdf_only=False):
         with Orchestrator(self.workspace) as runtime:
             project = runtime.store.get(project_id)
             matches = [s for s in project.sources if s.id == source_id]
@@ -223,10 +315,24 @@ class CADService:
                 raise ValueError("Unknown project source ID")
             source = matches[0]
             path = runtime.store.path(source.path)
-            if file_hash(path) != source.sha256:
-                raise ValueError("Source checksum mismatch")
-            content = path.read_bytes()
+            if pdf_only and path.suffix.lower() != ".pdf":
+                raise ValueError(
+                    "Page previews require a PDF source; use cad_get_source for raster drawings"
+                )
+            if pdf_only and source.size_bytes > MAX_SOURCE_BYTES:
+                raise ValueError("PDF source exceeds the 16 MiB preview limit")
+            content = self._source_bytes(path, source)
             return content, self.source_mime(content, path.suffix), source
+
+    def source(self, project_id, source_id):
+        return self._source(project_id, source_id)
+
+    def source_page(self, project_id, source_id, page):
+        content, _, source = self._source(project_id, source_id, pdf_only=True)
+        backend = pdf_preview.Poppler.discover()
+        if backend is None:
+            raise ValueError(PDF_UNAVAILABLE)
+        return backend.page(content, page), source
 
     def artifact(self, project_id, artifact_id):
         if not re.fullmatch(r"[0-9a-f]{64}", artifact_id):

@@ -65,15 +65,25 @@ symlink escapes and files inside the output workspace. Sources are copied into
 the managed project workspace and checksummed. Limits remain 8 sources and
 16 MiB total. This is a trusted local interface, not a filesystem sandbox.
 
+To enable PDF page previews, install Poppler's `pdfinfo` and `pdftoppm` (commonly
+packaged as `poppler-utils`) and put them on the MCP server's `PATH`. Previews
+also require a Unix host with CPU, address space and file-size limits. Check
+`cad_get_capabilities` → `pdf_page_preview.available` for backend discovery.
+Poppler is optional: raster drawings, original PDF resources, and proposal
+submission still work without these executables.
+
 ## Agent workflow
 
 1. Call `cad_get_capabilities` for the proposal schema, workflow and current
    geometry limits. Create a project with `cad_create_project`, passing drawing
    paths, the user's request and optional explicit output formats.
-2. Call `cad_get_source` for each sheet. Raster drawings up to 4 MiB return native
-   MCP image content. PDFs and larger files return a resource link; interpreting
-   PDF pages depends on the host's file/vision support. Managed source bytes are
-   also available through the source resource template.
+2. Each input file gets its own source ID (`sheet_1`, `sheet_2`, etc.). Call
+   `cad_get_source` for raster drawings up to 4 MiB, which return native MCP
+   image content. PDFs and larger files still return a link to the managed
+   original. For a PDF without host PDF attachment support, call
+   `cad_get_source_page` with `project_id`, `source_id` and `page: 1` to receive
+   a native PNG and the total page count, then request other relevant pages one
+   at a time. Repeat for each PDF. The host must be able to use MCP image content.
 3. Assess the drawing and call `cad_submit_proposal` with its `DrawingProposal`
    object and the project's current `revision`. Observed/derived facts need source
    evidence. Missing/conflicting measurements remain `null`/`unknown`. The server
@@ -108,12 +118,44 @@ Example numeric answer arguments:
 ```
 
 Partial numeric answers are supported, with all answers in a call applied
-atomically. Units are `mm`, `cm`, `m` or `in`. Evidence sheet IDs are `sheet_1`,
-`sheet_2`, etc. Evidence regions use normalized `[x,y,width,height]` boxes.
+atomically. Units are `mm`, `cm`, `m` or `in`.
+
+### PDF pages and evidence
+
+`cad_get_source_page` returns two content blocks: JSON text metadata and one
+native `image/png`. The text gives `source_id`, `page`, `page_count`, original
+filename and URI, `sha256` of the **original PDF**, and the PNG dimensions and
+byte count. Previews come from the project's checksummed copy, not the import
+path. They do not replace the original, change project state or become CAD
+artifacts. Page numbers are 1-based positions within the specific PDF, not
+printed sheet labels and not indices across the entire input bundle.
+
+Use both `Evidence.source_id` and `Evidence.page` for a PDF citation. For example,
+`{"source_id":"sheet_2","page":3,"region":[0.12,0.4,0.2,0.1],"note":"Hole diameter callout"}`
+cites physical page 3 of the second imported file. Write `page` explicitly for
+PDFs; the schema otherwise defaults to 1. Optional regions use normalized
+`[x,y,width,height]` boxes; for a PNG preview, the origin is its top-left corner
+after rendering the PDF's crop box and page rotation. The original source hashes
+and proposal citations are part of the existing review fingerprint.
+
+MCP submission checks the cited page numbers when Poppler can obtain a page
+count; a known out-of-range citation leaves the project unchanged. The submit
+response reports `pdf_page_citations` per cited PDF source: `checked` with page
+count, or `deferred` with a reason when the backend is unavailable or inspection
+fails (for example, encryption or a process limit). This result is returned on
+submission, not persisted as a second evidence record. Deferred citations need
+manual verification against the original; a checked page number is not a check
+of the cited region, callout, measurement, or cross-sheet consistency. The direct
+API path still sends entire PDFs to the configured provider; it does not use these
+MCP previews or page-count checks.
 
 For corrections, use `cad_revise_measurement`; it invalidates consumers and requires
 another review. For a geometry repair, submit a replacement proposal with the
 latest revision. It must preserve current intent and measurement keys/values/units.
+PDF page checks cover both the replacement proposal and the existing effective
+measurement evidence, which geometry-only repairs cannot overwrite. If previously
+deferred measurement evidence proves out of range, verify the original PDFs and
+submit corrected evidence in a new project.
 Use the current measured values, including confirmed answers. Previous task
 outcomes and files remain in the event history/workspace; current task state is
 replanned. The global task budget does not reset. Provider-based `repair` is
@@ -128,6 +170,7 @@ disabled for external-agent projects.
 | `cad_list_projects` | List local projects and statuses |
 | `cad_get_project` | Read proposal, questions, checks, artifacts and next action |
 | `cad_get_source` | Return a source image or file resource link |
+| `cad_get_source_page` | Read one numbered PDF page as PNG with source and page metadata |
 | `cad_submit_proposal` | Validate an interpretation or geometry-only revision |
 | `cad_answer_questions` | Record numeric user answers |
 | `cad_choose_intent` | Record a pending intent choice |
@@ -160,19 +203,26 @@ import sys
 from pathlib import Path
 from mcp import Client, StdioServerParameters
 
+
 async def main():
     root = Path.cwd()
     server = StdioServerParameters(
         command=sys.executable,  # run this script with the project's .venv Python
-        args=["-m", "cad_generate.mcp_server",
-              "--workspace", str(root / ".cad-generate"),
-              "--input-root", str(root)],
+        args=[
+            "-m",
+            "cad_generate.mcp_server",
+            "--workspace",
+            str(root / ".cad-generate"),
+            "--input-root",
+            str(root),
+        ],
         cwd=root,
     )
     async with Client(server, read_timeout_seconds=180) as client:
         print([tool.name for tool in (await client.list_tools()).tools])
         result = await client.call_tool("cad_list_projects", {})
         print(result.structured_content)
+
 
 asyncio.run(main())
 ```
@@ -194,17 +244,30 @@ Tests cover no-provider external interpretation, source integrity/path boundarie
 stale revisions/approvals, numeric answers, intent replanning, resources, native
 image responses, real geometry and chunked artifact retrieval. A stdio test
 disconnects and reconnects with a legacy client to resume persisted questions.
-The fixed automated fixture is manually interpreted; it does not measure vision
-accuracy. A separate sub-agent integration run reads the drawing through MCP and
-authors its own proposal; that is a workflow demonstration, not a blind benchmark.
+Another stdio test reads native PNGs from two synthetic PDFs (one multi-page),
+submits a manually authored proposal, exercises the fingerprint gate and retrieves
+checksummed STEP, STL and GLB from the actual CAD worker. This does not measure
+vision accuracy. A separate sub-agent integration run reads a raster drawing
+through MCP and authors its own proposal; that is a workflow demonstration, not
+a blind benchmark.
 
-The managed coding command sandbox in this development environment blocks event
-loop thread wakeups used by the SDK, which can stall stdio and synchronous handler
-calls. The local MCP protocol tests are run with approved execution outside that
-command sandbox. The standard server needs no polling/heartbeat workaround.
+Previews render one page per call with a maximum edge of 1600 pixels and a 4 MiB
+PNG limit (before base64). Each Poppler invocation is bounded to 3 CPU seconds,
+6 seconds wall time and 768 MiB address space, with capped output/diagnostics.
+One preview can use two invocations (up to 12 seconds in Poppler). Submission can
+inspect up to eight cited PDFs sequentially under the project lock (up to 48
+seconds in Poppler). Allow time for these checks in client timeouts and avoid
+parallel preview batches; process limits are per invocation, not server-wide.
+Missing renderers, encrypted or unreadable PDFs, and out-of-range pages return
+tool errors; some imperfect PDFs may still render if Poppler can recover them.
+The limits guard resource usage, not filesystem/network access. Keep the
+interface local, use trusted PDFs and keep Poppler up to date; this is not a PDF
+sandbox. Dense detail can be unreadable after downscaling; check the original
+rather than guessing. There is no OCR, text extraction, automatic cross-sheet
+reconciliation, zoom/tiling, or industrial certification.
 
 MCP does not extend geometry coverage: the first backend still supports one solid
-made from axis-aligned boxes and Z cylinders. DXF is a mechanical section, not
-full drawing digitization. See [drawing-to-cad.md](drawing-to-cad.md) for geometry,
-printability and worker isolation limits. The MCP interface does not turn sampled
-validation into proof that a drawing was understood correctly.
+made from axis-aligned boxes and Z cylinders, not arbitrary complex geometry.
+DXF is a mechanical section, not full drawing digitization. See
+[drawing-to-cad.md](drawing-to-cad.md) for geometry, printability and worker
+isolation limits. Sampled validation does not establish drawing comprehension.

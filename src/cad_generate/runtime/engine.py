@@ -94,13 +94,15 @@ class Orchestrator:
 
         return DrawingFlow(self).approve(project_id, fingerprint)
 
-    def submit_proposal(self, project_id, proposal, expected_revision):
+    def submit_proposal(self, project_id, proposal, expected_revision, *, validate_evidence=None):
         from .drawing_flow import DrawingFlow
         from .models import DrawingProposal
 
         if not isinstance(proposal, DrawingProposal):
             raise TypeError("Supply a typed DrawingProposal")
-        return DrawingFlow(self).submit(project_id, proposal, expected_revision)
+        return DrawingFlow(self).submit(
+            project_id, proposal, expected_revision, validate_evidence=validate_evidence
+        )
 
     def choose(self, project_id, question_id, choice):
         from .drawing_flow import DrawingFlow

@@ -4,12 +4,19 @@ Resumable orchestration for reconstructing editable models from drawings.
 
 The [MCP server](docs/mcp.md) lets a connected agent interpret drawings and submit
 proposals to the same runtime, without a separate model API key. It exposes source
-images, questions, review, CAD generation and checksummed artifact retrieval:
+images, individual PDF pages as PNGs using optional Poppler, questions, review, CAD
+generation and checksummed artifact retrieval. The MCP host needs image support,
+not PDF attachment support:
 
 ```bash
 uv sync --locked --extra cad --extra mcp
 uv run --locked --extra cad --extra mcp cad-generate-mcp --print-config codex
 ```
+
+For PDF page previews, put `pdfinfo` and `pdftoppm` (typically `poppler-utils`) on
+the server's `PATH` on a Unix host with process limits. Original PDF retrieval,
+raster handling and proposal-only workflows do not require Poppler. See the
+[MCP guide](docs/mcp.md) for 1-based page citations and preview limits.
 
 The [drawing-to-CAD flow](docs/drawing-to-cad.md) connects vision API intake,
 measurement/intent questions and an explicit review step to a real CadQuery
@@ -33,8 +40,11 @@ Answer the missing thickness, inspect the proposal, then use the displayed
 The live API path has transport tests; its drawing accuracy has not been measured.
 
 The first geometry backend supports box/cylinder additions and cuts for simple
-mechanical parts. Buildings, surfaces, assemblies and arbitrary 2D drawing tracing
-need additional backends. See the guide for scope, budgets and validation limits.
+mechanical parts. PDF previews do not perform OCR or reconcile sheets, and passing
+geometry checks does not certify an engineering design. Buildings, surfaces,
+assemblies and arbitrary 2D drawing tracing need additional backends. See the guide
+for scope, budgets and validation limits, and the [roadmap](docs/roadmap.md) for
+future milestones.
 
 The [orchestration foundation](docs/runtime.md) supports persistent projects,
 typed task plans, capability routing, restart/resume, validation gates and revision

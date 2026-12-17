@@ -222,7 +222,7 @@ class DrawingFlow:
             )
         return None
 
-    def submit(self, project_id, proposal, expected_revision):
+    def submit(self, project_id, proposal, expected_revision, *, validate_evidence=None):
         """Accept an external agent's interpretation; never treat it as user approval."""
         with self.store.lock(project_id):
             project = self.store.get(project_id)
@@ -251,6 +251,8 @@ class DrawingFlow:
                     raise ValueError(
                         "Revised proposals may change geometry only; use answer/revise for measurements"
                     )
+            if validate_evidence is not None:
+                validate_evidence(project)
             measurements = (
                 project.measurements if previous else {m.key: m for m in proposal.measurements}
             )
