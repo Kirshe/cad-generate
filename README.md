@@ -2,6 +2,19 @@
 
 Resumable orchestration for reconstructing editable models from drawings.
 
+The [local browser workbench](docs/ui.md) lets you upload one image or multiple
+PDFs, hand the project to a connected MCP agent, review its proposal, and download
+GLB, STL, STEP, and DXF after approval and validation:
+
+```bash
+uv run --locked --extra cad cad-generate-ui --workspace .cad-generate
+```
+
+Open the printed loopback URL (normally `http://127.0.0.1:8765/`). Select
+**Try sample** for an offline mounting plate, or upload your own drawings and
+connect MCP to the same workspace. The sample uses a pre-authored proposal;
+it does not test vision.
+
 The [MCP server](docs/mcp.md) lets a connected agent interpret drawings and submit
 proposals to the same runtime, without a separate model API key. It exposes source
 images, individual PDF pages as PNGs using optional Poppler, questions, review, CAD

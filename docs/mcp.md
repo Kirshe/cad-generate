@@ -75,8 +75,12 @@ submission still work without these executables.
 ## Agent workflow
 
 1. Call `cad_get_capabilities` for the proposal schema, workflow and current
-   geometry limits. Create a project with `cad_create_project`, passing drawing
-   paths, the user's request and optional explicit output formats.
+   geometry limits. Create a project with `cad_create_project`, passing
+   drawing paths, the user's request and optional explicit output formats.
+   For an external-agent project uploaded in the [browser workbench](ui.md),
+   connect to the same `--workspace` and use `cad_get_project` with the ID shown
+   in the browser instead of importing the files again. Keep its explicit output
+   formats; the user can refresh and approve the proposal in the workbench.
 2. Each input file gets its own source ID (`sheet_1`, `sheet_2`, etc.). Call
    `cad_get_source` for raster drawings up to 4 MiB, which return native MCP
    image content. PDFs and larger files still return a link to the managed

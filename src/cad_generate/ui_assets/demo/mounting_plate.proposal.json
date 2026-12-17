@@ -1,0 +1,409 @@
+{
+  "intent": {
+    "description": "Reconstruct the mounting plate as an editable mechanical part.",
+    "domain": "mechanical",
+    "representation": "part",
+    "purpose": "engineering",
+    "fidelity": "documented",
+    "outputs": [
+      "model_spec",
+      "cadquery_script",
+      "step",
+      "stl",
+      "glb",
+      "dxf"
+    ]
+  },
+  "summary": "Offline, manually transcribed example: rectangular plate with four symmetric through holes; thickness is missing.",
+  "measurements": [
+    {
+      "key": "length",
+      "label": "outside length",
+      "value": 80,
+      "unit": "mm",
+      "status": "observed",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "key": "width",
+      "label": "outside width",
+      "value": 50,
+      "unit": "mm",
+      "status": "observed",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "key": "thickness",
+      "label": "plate thickness",
+      "value": null,
+      "unit": "mm",
+      "status": "unknown",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": "Thickness is omitted. Supply the intended plate thickness."
+    },
+    {
+      "key": "hole_diameter",
+      "label": "through-hole diameter",
+      "value": 6,
+      "unit": "mm",
+      "status": "observed",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "key": "hole_spacing_x",
+      "label": "horizontal hole centre spacing",
+      "value": 50,
+      "unit": "mm",
+      "status": "observed",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "key": "hole_spacing_y",
+      "label": "vertical hole centre spacing",
+      "value": 30,
+      "unit": "mm",
+      "status": "observed",
+      "required": true,
+      "minimum": 0.1,
+      "maximum": 1000,
+      "tolerance": 0.05,
+      "evidence": [
+        {
+          "source_id": "sheet_1",
+          "page": 1,
+          "region": null,
+          "note": "Manually transcribed from the authored evaluation drawing for this offline example."
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "design": {
+    "schema_version": 1,
+    "features": [
+      {
+        "id": "plate",
+        "operation": "add",
+        "primitive": {
+          "kind": "box",
+          "origin": [
+            {
+              "terms": [
+                {
+                  "key": "length",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "width",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [],
+              "offset": 0
+            }
+          ],
+          "size": [
+            {
+              "terms": [
+                {
+                  "key": "length",
+                  "factor": 1
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "width",
+                  "factor": 1
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "thickness",
+                  "factor": 1
+                }
+              ],
+              "offset": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "hole_left_lower",
+        "operation": "cut",
+        "primitive": {
+          "kind": "cylinder",
+          "origin": [
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_x",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_y",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [],
+              "offset": 0
+            }
+          ],
+          "diameter": {
+            "terms": [
+              {
+                "key": "hole_diameter",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          },
+          "height": {
+            "terms": [
+              {
+                "key": "thickness",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          }
+        }
+      },
+      {
+        "id": "hole_left_upper",
+        "operation": "cut",
+        "primitive": {
+          "kind": "cylinder",
+          "origin": [
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_x",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_y",
+                  "factor": 0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [],
+              "offset": 0
+            }
+          ],
+          "diameter": {
+            "terms": [
+              {
+                "key": "hole_diameter",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          },
+          "height": {
+            "terms": [
+              {
+                "key": "thickness",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          }
+        }
+      },
+      {
+        "id": "hole_right_lower",
+        "operation": "cut",
+        "primitive": {
+          "kind": "cylinder",
+          "origin": [
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_x",
+                  "factor": 0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_y",
+                  "factor": -0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [],
+              "offset": 0
+            }
+          ],
+          "diameter": {
+            "terms": [
+              {
+                "key": "hole_diameter",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          },
+          "height": {
+            "terms": [
+              {
+                "key": "thickness",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          }
+        }
+      },
+      {
+        "id": "hole_right_upper",
+        "operation": "cut",
+        "primitive": {
+          "kind": "cylinder",
+          "origin": [
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_x",
+                  "factor": 0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [
+                {
+                  "key": "hole_spacing_y",
+                  "factor": 0.5
+                }
+              ],
+              "offset": 0
+            },
+            {
+              "terms": [],
+              "offset": 0
+            }
+          ],
+          "diameter": {
+            "terms": [
+              {
+                "key": "hole_diameter",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          },
+          "height": {
+            "terms": [
+              {
+                "key": "thickness",
+                "factor": 1
+              }
+            ],
+            "offset": 0
+          }
+        }
+      }
+    ],
+    "notes": "Origin at the XY centre of the plate's bottom face. Z is up. All four holes are through holes."
+  },
+  "intent_questions": [],
+  "limitations": [
+    "This proposal is manually authored; importing it does not test vision.",
+    "DXF contains only the XY section at mid-height.",
+    "No physical printing or printer-specific checks have been performed."
+  ],
+  "unsupported_reason": null
+}

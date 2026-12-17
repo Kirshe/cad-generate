@@ -204,11 +204,15 @@ class Orchestrator:
             )
             return self._drive(project_id)
 
-    def revise(self, project_id: str, key: str, answer: Answer) -> Project:
+    def revise(
+        self, project_id: str, key: str, answer: Answer, *, expected_revision: int | None = None
+    ) -> Project:
         """An explicit user correction; preserve history and invalidate dependents."""
         with self.store.lock(project_id):
 
             def apply(project):
+                if expected_revision is not None and project.revision != expected_revision:
+                    raise ValueError("Project revision is stale; read the project before revising")
                 if project.pending_questions:
                     raise ValueError("Answer pending questions before revising measurements")
                 if key not in project.measurements:

@@ -2,9 +2,10 @@
 
 This increment connects drawing intake to the durable runtime and a real mechanical
 CAD backend. It uses a direct OpenAI Responses API adapter for image/PDF interpretation.
-It is a Python library and CLI. The [MCP server](mcp.md) also exposes the runtime
-to a connected agent that supplies its own interpretation without separate API
-credentials. A skill package and web API are future interfaces.
+The runtime is available through the CLI and the [local browser workbench](ui.md).
+The [MCP server](mcp.md) lets a connected agent supply its own interpretation
+without a separate API key. The agent can pick up a project uploaded in the
+workbench, then hand the proposal back to the browser for review and approval.
 
 The implemented flow is:
 

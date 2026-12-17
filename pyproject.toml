@@ -30,6 +30,7 @@ mcp = [
 [project.scripts]
 cad-generate = "cad_generate:main"
 cad-generate-mcp = "cad_generate.mcp_server:main"
+cad-generate-ui = "cad_generate.ui_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

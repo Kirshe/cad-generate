@@ -42,14 +42,13 @@ DXF section is not a reconstructed engineering sheet.
 
 | Use case | Deliverable today | What still needs validation |
 | --- | --- | --- |
-| Visual review | GLB plus the reviewed proposal and validation report | A local review interface with page evidence, geometry preview, and export links |
+| Visual review | Local review interface with page evidence, proposal approval, GLB preview, and download links | Measure interpretation accuracy across drawing styles, missing dimensions, and conflicting sheets |
 | 3D printing | STL in millimetres for slicer import | Printer- and material-specific checks for tolerance, wall thickness, manufacturability, and print tests |
 | Industrial CAD | STEP geometry and the editable CadQuery program for supported parts | Exchange tests with target CAD tools, tolerances and drawing requirements, revision control, and domain-expert sign-off |
 
-Prioritize the local review interface after the agent intake is usable. It should
-show the source evidence and pending questions before approval and clearly separate
-candidate files from accepted exports. Preview the validated project GLB, not the
-evaluation reference GLBs: the existing reference exporter retains millimetre
+The [local workbench](ui.md) shows source evidence and pending questions before
+approval and only exposes current accepted exports. Continue to preview the
+validated project GLB, not the evaluation reference GLBs: the latter retain millimetre
 coordinate magnitudes, whereas glTF expects metres. Fix and verify reference
 scale separately before using those files in viewer or scoring tests. See the
 [drawing-to-CAD guide](drawing-to-cad.md) for current format and validation limits.

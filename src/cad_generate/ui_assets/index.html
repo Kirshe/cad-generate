@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Review drawing dimensions and generate CAD in a local workbench.">
+  <title>CAD Generate · Drawing Workbench</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">⌬</span><div>CAD Generate<span>Drawing workbench</span></div></div>
+    <span class="local"><i></i> Local workspace</span>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace">
+      <div class="sidebar-title"><h2>Projects</h2><button id="refresh" type="button" class="icon" aria-label="Refresh projects" title="Refresh projects">↻</button></div>
+      <nav id="projects" aria-label="Drawing projects"></nav>
+      <div class="sidebar-actions"><button id="new-project" type="button" class="secondary">＋ New project</button></div>
+      <p class="sidebar-note">Projects and originals are saved in this workspace. The workbench sends drawing data to OpenAI only with your consent.</p>
+    </aside>
+    <main id="main">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="welcome" aria-labelledby="welcome-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">DRAWING → CAD</span>
+            <h1 id="welcome-title">From drawing to<br>editable geometry.</h1>
+            <p>Review drawing evidence, resolve missing dimensions, and approve a feature plan before generating CAD.</p>
+            <button id="sample" type="button" class="primary">Try sample <span aria-hidden="true">→</span></button>
+            <p class="micro">Mounting plate · Pre-authored, no vision or API key</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="currentColor" stroke-width="1" opacity=".38">
+                <path d="M51 234v-26m0 13h287m0 13v-26M65 31v45m-13-31h26M356 62v119m-9-119h18m-18 119h18M206 81v121m-88-61h177" stroke-dasharray="4 4"/>
+                <path d="M51 221l6-3v6zm287 0l-6-3v6zm18-159l-3 6h6zm0 119l-3-6h6z" fill="currentColor"/>
+              </g>
+              <path d="M52 185l104-103 183 42v16L235 244 52 201z" fill="#20343b" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M52 185l183 43 104-104-183-42z" fill="#30474d" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M235 244v-16" stroke="currentColor" stroke-width="2"/>
+              <g fill="#1b292e" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="150" cy="170" rx="13" ry="6" transform="rotate(-16 150 170)"/>
+                <ellipse cx="190" cy="126" rx="13" ry="6" transform="rotate(-16 190 126)"/>
+                <ellipse cx="267" cy="143" rx="13" ry="6" transform="rotate(-16 267 143)"/>
+                <ellipse cx="228" cy="189" rx="13" ry="6" transform="rotate(-16 228 189)"/>
+              </g>
+              <g fill="currentColor" font-family="monospace" font-size="11" letter-spacing="2">
+                <text x="85" y="53">MOUNTING PLATE</text><text x="265" y="264">ISO / 01</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <section class="panel upload" aria-labelledby="upload-title">
+          <div class="panel-head"><div><span class="eyebrow">NEW PROJECT</span><h2 id="upload-title">Start with your drawings</h2></div><span id="provider-status" class="badge"></span></div>
+          <form id="upload-form">
+            <label for="drawing-files">Drawing files <span class="muted">· PNG, JPEG, WebP, PDF</span></label>
+            <input id="drawing-files" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf" multiple required>
+            <p id="file-order" class="micro">1–8 files, 16 MiB combined. Files are saved in the listed order.</p>
+            <label for="request">CAD request</label>
+            <textarea id="request" rows="3" maxlength="16000" required placeholder="e.g. Reconstruct this bracket as an editable mechanical part."></textarea>
+            <label for="interpreter">Interpretation method</label>
+            <select id="interpreter" name="interpreter">
+              <option value="external_agent" selected>External agent (MCP)</option>
+              <option value="provider">OpenAI provider</option>
+            </select>
+            <p class="micro">Saving stays local. Use a connected MCP agent, or choose OpenAI and explicitly consent on the next screen.</p>
+            <button type="submit" class="secondary">Save drawing project</button>
+          </form>
+        </section>
+      </section>
+      <section id="workbench" aria-labelledby="project-title" hidden>
+        <header class="project-header">
+          <div><span id="project-mode" class="eyebrow"></span><h1 id="project-title"></h1><p id="project-meta" class="micro"></p></div>
+          <span id="project-status" class="badge"></span>
+        </header>
+        <ol id="workflow" class="workflow" aria-label="Project progress"></ol>
+        <div class="workspace-grid">
+          <section class="panel source-panel" aria-labelledby="source-title">
+            <div class="panel-head"><div><span class="eyebrow">01 / SOURCE</span><h2 id="source-title">Drawing evidence</h2></div></div>
+            <div id="source-controls" class="source-controls"></div>
+            <div id="source-stage" class="source-stage"></div>
+            <p id="source-meta" class="micro"></p>
+          </section>
+          <section class="panel action-panel" aria-labelledby="action-title">
+            <div class="panel-head"><div><span class="eyebrow">02 / DECISION</span><h2 id="action-title">Next step</h2></div></div>
+            <div id="actions"></div>
+          </section>
+        </div>
+        <section class="panel" aria-labelledby="review-title">
+          <div class="panel-head"><div><span class="eyebrow">03 / SPECIFICATION</span><h2 id="review-title" tabindex="-1">Review the proposal</h2></div></div>
+          <div id="proposal"></div>
+        </section>
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-head"><div><span class="eyebrow">04 / OUTPUT</span><h2 id="result-title" tabindex="-1">Accepted CAD</h2></div></div>
+          <div id="result"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <footer>CAD Generate <span>·</span> Geometry validation is not engineering certification.</footer>
+</body>
+</html>
